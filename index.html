@@ -443,7 +443,7 @@ html, body{ overflow-x: hidden; max-width: 100%; overscroll-behavior-x: none; to
     [].forEach.call(rail.children,function(b,j){b.classList.toggle("on",j<=k);b.classList.toggle("cur",j===k);});
     if(k===5) burst(t);
   }
-  function loop(){clearTimeout(timer);if(!visible||reduce)return;timer=setTimeout(function(){show((k+1)%6);loop();},k===5?2800:1700);}
+  function loop(){clearTimeout(timer);if(!visible||reduce)return;timer=setTimeout(function(){show(k===5?2:k+1);loop();},k===5?2800:1700);}
   rail.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;show(+b.dataset.k);loop();});
   show(reduce?5:0);
   if("IntersectionObserver" in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;loop();},{threshold:.25}).observe(stage);}else{visible=true;loop();}
