@@ -6,6 +6,8 @@
 <title>Shape Tracker — дневник тренировок с AI-планом</title>
 <meta name="description" content="Shape Tracker — дневник тренировок: кубки за каждую мышцу, план за минуту, карта нагрузки и таймер отдыха для каждого упражнения. iPhone и Android (Telegram).">
 <meta name="theme-color" content="#000000">
+<link rel="icon" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/logo.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shape Tracker — дневник тренировок с AI-планом">
 <meta property="og:description" content="Записывай подходы за секунды, собирай кубки за каждую мышцу и смотри, как растут веса.">
@@ -31,7 +33,7 @@ a{color:inherit}
 /* навигация */
 .nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 12px) 20px 12px;margin:0 -20px;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);background:rgba(0,0,0,.55);border-bottom:1px solid rgba(255,255,255,.05)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em;text-decoration:none}
-.logo i{width:28px;height:28px;border-radius:8px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 18px rgba(255,149,0,.35)}
+.logo img{width:30px;height:30px;border-radius:8px;box-shadow:0 6px 18px rgba(255,149,0,.3)}
 .logo i svg{width:16px;height:16px;fill:none;stroke:#000;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .nav-cta{font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--stroke);text-decoration:none;transition:background .2s}
 .nav-cta:active{background:rgba(255,255,255,.14)}
@@ -69,66 +71,88 @@ h1{margin:18px 0 0;font-size:clamp(38px,10.5vw,68px);line-height:1.02;letter-spa
 .sec h2{margin:10px 0 0;font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
 .sec .lead{margin:12px auto 0;max-width:480px;font-size:16px;line-height:1.5;color:var(--muted)}
 
-/* интерактивная демо-запись подходов */
-.phone{position:relative;margin:30px auto 0;width:min(380px,100%);border-radius:44px;padding:12px;background:linear-gradient(160deg,#2a2a2e,#0e0e10 40%,#1a1a1d);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 40px 100px rgba(0,0,0,.7),0 0 80px rgba(255,120,0,.12);text-align:left}
-.screen{position:relative;border-radius:34px;background:#0b0b0d;overflow:hidden;padding:18px 14px 16px;min-height:560px}
-.dh{display:flex;align-items:center;gap:12px;padding:4px 4px 12px}
-.dh img{width:52px;height:52px;object-fit:contain}
-.dh b{display:block;font-size:19px;font-weight:700}
-.dh small{color:var(--muted);font-size:13px}
-.rest{display:flex;align-items:center;gap:10px;margin:0 2px 10px;padding:10px 12px;border-radius:16px;background:rgba(255,149,0,.08);border:1px solid rgba(255,149,0,.2);transition:opacity .3s,transform .3s}
-.rest.hide{opacity:0;transform:translateY(-6px);height:0;padding:0 12px;margin-bottom:0;border-width:0;overflow:hidden}
-.rest svg{width:34px;height:34px;flex:none}
-.rest .rt{font:700 20px/1 var(--round);font-variant-numeric:tabular-nums}
-.rest small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
-.rest button{margin-left:auto;border:0;border-radius:10px;padding:7px 11px;background:rgba(255,149,0,.16);color:var(--accent2);font:600 13px inherit;font-family:inherit}
-.sets{display:grid;gap:8px}
-.set{border-radius:18px;background:#161618;border:1px solid rgba(255,255,255,.05);padding:10px 10px 10px 12px;display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;align-items:center;animation:setIn .45s cubic-bezier(.2,.9,.3,1.2) both;transition:background .25s,border-color .25s}
-@keyframes setIn{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
-.set .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--round);background:rgba(255,255,255,.07);color:var(--muted);transition:all .25s}
-.set.done{background:linear-gradient(135deg,rgba(255,149,0,.14),rgba(255,106,0,.05));border-color:rgba(255,149,0,.35)}
-.set.done .n{background:var(--grad);color:#000}
-.stp{display:grid;grid-template-columns:30px 1fr 30px;align-items:center;border-radius:13px;background:#0e0e10;height:44px;overflow:hidden}
-.stp button{height:100%;border:0;background:transparent;color:var(--accent2);font-size:20px;font-weight:600;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .12s}
-.stp button:active{background:rgba(255,149,0,.15)}
-.stp .v{text-align:center;line-height:1}
-.stp .v b{display:block;font:700 18px var(--round);font-variant-numeric:tabular-nums}
-.stp .v small{font-size:10px;color:var(--dim)}
-.stp .v b.bump{animation:bump .22s ease}
-@keyframes bump{40%{transform:scale(1.18);color:var(--accent2)}}
-.ok{width:40px;height:40px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14);background:transparent;display:grid;place-items:center;cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent}
-.ok svg{width:18px;height:18px;stroke:var(--dim);transition:stroke .2s}
-.set.done .ok{background:var(--grad);border-color:transparent;transform:scale(1.04)}
-.set.done .ok svg{stroke:#000}
-.ok:active{transform:scale(.9)}
-.add{width:100%;margin-top:8px;padding:12px;border-radius:16px;border:1.5px dashed rgba(255,255,255,.14);background:transparent;color:var(--text);font:600 15px inherit;font-family:inherit;cursor:pointer;display:flex;justify-content:center;gap:8px;align-items:center}
-.add:active{background:rgba(255,255,255,.04)}
-.add i{color:var(--accent);font-style:normal;font-size:18px;line-height:1}
-.tot{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
-.tot div{border-radius:14px;background:#141416;padding:10px 10px 8px}
-.tot b{display:block;font:800 20px var(--round);font-variant-numeric:tabular-nums}
-.tot b em{font-style:normal;font-size:12px;color:var(--muted);margin-left:2px}
-.tot small{font-size:11px;color:var(--muted)}
-.tot div:last-child{background:linear-gradient(135deg,rgba(255,149,0,.18),rgba(255,200,60,.06))}
-.tot div:last-child b{color:var(--accent2)}
-.fin{width:100%;margin-top:12px;padding:15px;border:0;border-radius:16px;background:var(--grad);color:#000;font:800 16px inherit;font-family:inherit;cursor:pointer;box-shadow:0 10px 28px rgba(255,120,0,.3);transition:transform .12s,opacity .2s}
-.fin:active{transform:scale(.97)}
-.fin:disabled{opacity:.35;box-shadow:none}
-.hint{text-align:center;margin-top:10px;font-size:12px;color:var(--dim)}
-.win{position:absolute;inset:0;background:rgba(6,6,8,.94);backdrop-filter:blur(8px);display:grid;place-items:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s}
+/* интерактивная демо — точная копия экрана записи подходов из приложения */
+.phone{position:relative;margin:30px auto 0;width:min(390px,100%);border-radius:46px;padding:11px;background:linear-gradient(160deg,#2c2c30,#0e0e10 40%,#1b1b1e);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 40px 100px rgba(0,0,0,.7),0 0 90px rgba(255,120,0,.12);text-align:left}
+.screen{position:relative;border-radius:36px;overflow:hidden;min-height:600px}
+.app{--bg:#141416;--card:#1E1E20;--card-top:#222224;--button:#2A2A2E;--label:#C7C7C7;--secondary:rgba(235,235,245,.6);--tertiary:rgba(235,235,245,.3);--gray4:#3A3A3C;--gray5:#2C2C2E;--accent:#FF9500;--accent2:#FFC83C;--green:#32D282;--red:#FF453A;--grad:linear-gradient(90deg,#FF9500,#FFC83C);
+  background:var(--bg);color:var(--label);font:17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;padding:16px 16px 18px;display:grid;gap:16px;align-content:start}
+.app *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.app button,.app input{font:inherit;color:inherit}
+.app button{background:none;border:0;padding:0;cursor:pointer}
+.app .soft{position:relative;background:linear-gradient(135deg,var(--card-top),var(--card));border-radius:24px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.app .soft::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(255,255,255,0));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.app .r18{border-radius:18px}.app .r20{border-radius:20px}.app .pad{padding:16px}
+.app .ex-head{display:flex;align-items:center;gap:15px}
+.app .ex-head img{width:60px;height:60px;border-radius:12px;object-fit:contain;flex:none}
+.app .ex-head .title{font-size:22px;font-weight:700;line-height:1.15;color:var(--label)}
+.app .ex-head .group-name{font-size:15px;margin-top:6px;color:var(--secondary)}
+.app .section{display:grid;gap:12px}
+.app .section-head{display:flex;align-items:center;justify-content:space-between}
+.app .headline{font-size:17px;font-weight:600;margin:0;color:var(--label)}
+.app .icon-plus{width:26px;height:26px;color:var(--label);display:block}
+.app .add-btn:active{transform:scale(.88)}
+.app .ex-list{display:grid;gap:12px}
+.app .set-card{padding:16px;display:grid;gap:12px}
+.app .set-card.enter{animation:apSetIn .42s cubic-bezier(.34,1.4,.64,1)}
+.app .set-top{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:500}
+.app .set-title{position:relative}
+.app .set-title::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:var(--label);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.app .set-card.editing .set-title::after{transform:scaleX(1)}
+.app .trash{color:var(--red);width:28px;height:28px;display:grid;place-items:center;opacity:.7;transition:opacity .2s,transform .18s}
+.app .trash:active{transform:scale(.85)}
+.app .set-card.editing .trash{opacity:1}
+.app .trash svg{width:14px;height:14px}
+.app .fields{display:flex;gap:12px}
+.app .fld{flex:1;min-width:0;display:grid;gap:6px}
+.app .fld label{font-size:12px;color:var(--secondary)}
+.app .fld input{width:100%;height:38px;padding:8px;border-radius:6px;border:1px solid var(--gray4);background:var(--button);color:var(--label);font-size:17px;outline:none;transition:border-color .2s}
+.app .fld input::placeholder{color:var(--tertiary)}
+.app .fld input:focus{border-color:var(--accent)}
+.app .done-row{display:none;justify-content:center;overflow:hidden}
+.app .set-card.editing .done-row{display:flex;animation:apPop .32s cubic-bezier(.34,1.56,.64,1)}
+.app .done-pill{font:600 12px/1 ui-rounded,-apple-system,system-ui,sans-serif;color:var(--accent);padding:8px 14px;border-radius:10px;background:rgba(255,149,0,.1)}
+.app .done-pill:active{transform:scale(.94)}
+.app .rest{display:flex;align-items:center;gap:14px;padding:16px;animation:apPop .35s cubic-bezier(.34,1.3,.64,1)}
+.app .rest-ring{position:relative;width:44px;height:44px;flex:none}
+.app .rest-ring svg{width:44px;height:44px;transform:rotate(-90deg)}
+.app .rest-ring circle{fill:none;stroke-width:3}
+.app .rest-ring .bg{stroke:rgba(255,149,0,.15)}
+.app .rest-ring .fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.app .rest-txt{flex:1;min-width:0}
+.app .rest-txt .l{font-size:13px;font-weight:500;color:var(--secondary)}
+.app .rest-txt .v{font:700 28px ui-rounded,-apple-system,system-ui,sans-serif;color:var(--label);font-variant-numeric:tabular-nums}
+.app .ex-total{padding:14px 14px 12px;display:grid;gap:10px}
+.app .ext-h{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#8e8e93;padding-left:2px}
+.app .ext-g{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.app .ext-t{background:rgba(255,255,255,.05);border-radius:14px;padding:12px 12px 10px;display:grid;gap:3px;min-width:0}
+.app .ext-t b{font:700 24px ui-rounded,-apple-system,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.app .ext-t b em{font-style:normal;font-size:14px;font-weight:600;color:#a3a3a3;margin-left:3px}
+.app .ext-t span{font-size:13px;color:#a3a3a3}
+.app .ext-t:last-child{background:linear-gradient(135deg,rgba(255,149,0,.18),rgba(255,200,60,.08))}
+.app .ext-t:last-child b{color:#ffb340}
+.app .save-btn{width:100%;padding:16px;font-weight:600;text-align:center;font-size:17px;color:var(--label);transition:opacity .2s,transform .12s}
+.app .save-btn:active{transform:scale(.97)}
+.app .save-btn[disabled]{opacity:.6}
+.app .save-btn.ready{background:var(--grad);color:#000;box-shadow:0 8px 18px rgba(255,149,0,.35)}
+.app .save-btn.ready::after{display:none}
+.app .empty-hint{padding:16px;color:var(--secondary);font-size:15px;text-align:center}
+@keyframes apPop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes apSetIn{from{transform:translateY(20px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+.hint{text-align:center;font-size:12px;color:#6b6b73;margin-top:-6px}
+.win{position:absolute;inset:0;background:rgba(10,10,12,.95);backdrop-filter:blur(8px);display:grid;place-items:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s;z-index:3}
 .win.on{opacity:1;pointer-events:auto}
 .win .tw{position:relative;width:150px;height:150px;margin:0 auto}
 .win .tw::before{content:"";position:absolute;inset:-30px;background:radial-gradient(closest-side,rgba(255,170,40,.55),transparent);animation:cupPulse 2.6s ease-in-out infinite}
 .win.on .tw .trophy{animation:cupIn .9s cubic-bezier(.34,1.5,.64,1) both}
-.win h3{margin:18px 0 4px;font-size:24px;letter-spacing:-.02em}
-.win p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.45}
+.win h3{margin:18px 0 4px;font-size:26px;letter-spacing:-.02em;color:#fff}
+.win p{margin:0 0 14px;color:#9a9aa2;font-size:15px;line-height:1.45}
 .win .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px auto 4px;width:220px}
 .win .bar i{display:block;height:100%;width:0;background:var(--grad);transition:width 1.2s cubic-bezier(.2,.8,.2,1) .4s}
-.win small{color:var(--dim);font-size:12px}
-.win .again{margin-top:16px;border:0;background:none;color:var(--muted);font:600 14px inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
-.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.win small{color:#6b6b73;font-size:12px}
+.win .again{margin-top:16px;border:0;background:none;color:#9a9aa2;font:600 14px inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
 .conf i{position:absolute;top:-10px;width:7px;height:12px;border-radius:2px;animation:fall 1.6s cubic-bezier(.2,.6,.4,1) forwards}
-@keyframes fall{to{transform:translate(var(--dx),620px) rotate(var(--r));opacity:.2}}
+@keyframes fall{to{transform:translate(var(--dx),660px) rotate(var(--r));opacity:.2}}
 
 /* фичи */
 .grid{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:12px;text-align:left}
@@ -206,7 +230,7 @@ h1{margin:18px 0 0;font-size:clamp(38px,10.5vw,68px);line-height:1.02;letter-spa
 <div class="bgfx"></div><div class="grain"></div>
 <main class="wrap">
   <nav class="nav">
-    <a class="logo" href="#top"><i><svg viewBox="0 0 24 24"><path d="M7 3.5h10v5.2a5 5 0 01-10 0zM12 13.7v3.3M8.5 20.5h7M9.5 17h5v3.5h-5z"/></svg></i>Shape Tracker</a>
+    <a class="logo" href="#top"><img src="img/logo.png" alt="" width="30" height="30">Shape Tracker</a>
     <a class="nav-cta" href="#get">Скачать</a>
   </nav>
 
@@ -227,15 +251,15 @@ h1{margin:18px 0 0;font-size:clamp(38px,10.5vw,68px);line-height:1.02;letter-spa
   <section class="sec" id="try">
     <div class="kick">ПОПРОБУЙ ПРЯМО ЗДЕСЬ</div>
     <h2>Запиши подход <span class="gt">за 3 секунды</span></h2>
-    <p class="lead">Крути вес и повторы, отмечай подходы галочкой — всё как в приложении.</p>
-    <div class="phone"><div class="screen" id="demo">
-      <div class="dh"><img src="img/chest_1.webp" alt=""><div><b>Жим штанги лежа</b><small>Грудь · Вес-повторения</small></div></div>
-      <div class="rest hide" id="rest"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3.5"/><circle id="restArc" cx="18" cy="18" r="15" fill="none" stroke="#ff9500" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="0" transform="rotate(-90 18 18)"/></svg><div><small>Отдых</small><span class="rt" id="restT">1:30</span></div><button type="button" id="restSkip">Пропустить</button></div>
-      <div class="sets" id="sets"></div>
-      <button class="add" type="button" id="addSet"><i>+</i>Добавить подход</button>
-      <div class="tot"><div><b id="tS">0</b><small>подходов</small></div><div><b id="tR">0</b><small>повторений</small></div><div><b id="tV">0<em>кг</em></b><small>объём</small></div></div>
-      <button class="fin" type="button" id="finish" disabled>Завершить упражнение</button>
-      <div class="hint" id="hint">Нажми ✓, когда сделал подход</div>
+    <p class="lead">Это настоящий экран из приложения: введи вес и повторы, нажми «Готово» — запустится отдых и появится следующий подход.</p>
+    <div class="phone"><div class="screen app" id="demo">
+      <div class="ex-head soft pad"><img src="img/chest_1.webp" alt=""><div><div class="title">Жим штанги лежа</div><div class="group-name">Грудь</div></div></div>
+      <div id="rest-slot"></div>
+      <div class="section"><div class="section-head"><h2 class="headline">Подходы</h2><button class="add-btn" type="button" id="addSet" aria-label="Добавить подход"><svg class="icon-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 7v10M7 12h10" stroke="#141416" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+        <div class="ex-list" id="sets"></div>
+        <div id="total"></div></div>
+      <button class="save-btn soft" type="button" id="finish" disabled>Завершить упражнение</button>
+      <div class="hint" id="hint">Нажми на поле и введи вес и повторы</div>
       <div class="win" id="win"><div><div class="tw" id="winCup"></div><h3 id="winH">Новый рекорд!</h3><p id="winP"></p><div class="bar"><i id="winBar"></i></div><small id="winS"></small>
         <div class="ctas" style="margin-top:18px">
           <a class="btn btn-main" href="https://apps.apple.com/us/app/shape-tracker/id6761523212?l=ru" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>App Store</span></a>
@@ -336,68 +360,79 @@ h1{margin:18px 0 0;font-size:clamp(38px,10.5vw,68px);line-height:1.02;letter-spa
   sw.innerHTML = '<input type="checkbox" switch>'; document.body.appendChild(sw);
   function buzz(ms){ try{ if(canVib) navigator.vibrate(ms); else sw.click(); }catch(e){} }
 
-  var sets = [], STEP_W = 2.5, BEST = 60;
+  var BEST = 60, LAST = {w:"60", r:"8"};
   var $ = function(id){ return document.getElementById(id); };
-  var list = $("sets"), restBox = $("rest"), restT = $("restT"), restArc = $("restArc"), fin = $("finish"), hint = $("hint");
+  var list = $("sets"), restSlot = $("rest-slot"), fin = $("finish"), hint = $("hint");
+  var TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></svg>';
+  var sets = [];
+  var num = function(v){ var n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : 0; };
   var fmt = function(w){ return (Math.round(w*10)/10).toString().replace(".", ","); };
-
-  function row(s, i){
-    var el = document.createElement("div"); el.className = "set" + (s.done ? " done" : ""); el.dataset.i = i;
-    el.innerHTML = '<span class="n">'+(i+1)+'</span>'+
-      '<div class="stp" data-k="w"><button type="button" data-d="-1" aria-label="Меньше вес">−</button><div class="v"><b>'+fmt(s.w)+'</b><small>кг</small></div><button type="button" data-d="1" aria-label="Больше вес">+</button></div>'+
-      '<div class="stp" data-k="r"><button type="button" data-d="-1" aria-label="Меньше повторов">−</button><div class="v"><b>'+s.r+'</b><small>повт.</small></div><button type="button" data-d="1" aria-label="Больше повторов">+</button></div>'+
-      '<button class="ok" type="button" aria-label="Подход сделан"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>';
-    return el;
+  var valid = function(s){ return num(s.w) > 0 && num(s.r) > 0; };
+  function card(s, i, enter){
+    var d = document.createElement("div"); d.className = "set-card soft r18" + (enter ? " enter" : ""); d.dataset.i = i;
+    d.innerHTML = '<div class="set-top"><span class="set-title">Подход '+(i+1)+'</span><button class="trash" type="button" aria-label="Удалить подход">'+TRASH+'</button></div>'+
+      '<div class="fields"><div class="fld"><label>Вес (кг)</label><input data-k="w" inputmode="decimal" autocomplete="off" enterkeyhint="next" value="'+s.w+'" placeholder="'+LAST.w+'"></div>'+
+      '<div class="fld"><label>Повторения</label><input data-k="r" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="'+s.r+'" placeholder="'+LAST.r+'"></div></div>'+
+      '<div class="done-row"><button class="done-pill" type="button">Готово</button></div>';
+    return d;
   }
-  function render(){ list.innerHTML = ""; sets.forEach(function(s,i){ list.appendChild(row(s,i)); }); totals(); }
-  var shown = {S:0,R:0,V:0};
-  function countTo(el, key, to, suf){
-    var from = shown[key], t0 = performance.now(); shown[key] = to;
-    (function f(n){ var k = Math.min(1,(n-t0)/380), v = Math.round(from + (to-from)*(1-Math.pow(1-k,3)));
-      el.innerHTML = v.toLocaleString("ru-RU") + (suf||""); if(k<1) requestAnimationFrame(f); })(t0);
-  }
+  function renumber(){ [].forEach.call(list.children, function(c, i){ c.dataset.i = i; c.querySelector(".set-title").textContent = "Подход " + (i+1); }); }
+  function render(){ list.innerHTML = ""; sets.forEach(function(s,i){ list.appendChild(card(s,i,false)); }); totals(); }
   function totals(){
-    var d = sets.filter(function(s){return s.done;});
-    countTo($("tS"),"S",d.length); countTo($("tR"),"R",d.reduce(function(a,s){return a+s.r;},0));
-    countTo($("tV"),"V",Math.round(d.reduce(function(a,s){return a+s.w*s.r;},0)),"<em>кг</em>");
-    fin.disabled = !d.length;
-    hint.textContent = d.length ? (d.length < 3 ? "Ещё подход — и жми «Завершить»" : "Отлично! Жми «Завершить упражнение»") : "Нажми ✓, когда сделал подход";
+    var v = sets.filter(valid), reps = v.reduce(function(a,s){return a+num(s.r);},0), vol = v.reduce(function(a,s){return a+num(s.w)*num(s.r);},0);
+    var avgW = v.length ? v.reduce(function(a,s){return a+num(s.w);},0)/v.length : 0;
+    var pl = function(n,a,b,c){ n=Math.abs(n)%100; var m=n%10; return n>10&&n<20?c:m===1?a:m>=2&&m<=4?b:c; };
+    $("total").innerHTML = v.length ? '<div class="ex-total soft r18"><div class="ext-h">Итого</div><div class="ext-g">'+
+      '<div class="ext-t"><b>'+v.length+'</b><span>'+pl(v.length,"подход","подхода","подходов")+'</span></div>'+
+      '<div class="ext-t"><b>'+reps+'</b><span>'+pl(reps,"повторение","повторения","повторений")+'</span></div>'+
+      '<div class="ext-t"><b>'+fmt(avgW)+'<em>кг</em></b><span>средний вес</span></div>'+
+      '<div class="ext-t"><b>'+Math.round(vol).toLocaleString("ru-RU")+'<em>кг</em></b><span>объём</span></div></div></div>' : "";
+    fin.disabled = !v.length; fin.classList.toggle("ready", v.length > 0);
+    hint.textContent = !v.length ? "Нажми на поле и введи вес и повторы" : v.length < 3 ? "Нажми «Готово» — запустится отдых" : "Готово! Жми «Завершить упражнение»";
   }
-  var restTimer = null;
+  // Отдых: как в приложении — кольцо, обратный отсчёт, «Пропустить», в конце «Готово! Приступай к подходу».
+  var restTimer = null, RING = 2*Math.PI*20;
   function startRest(){
-    var total = 90, left = total; restBox.classList.remove("hide"); clearInterval(restTimer);
-    var tick = function(){ restT.textContent = Math.floor(left/60) + ":" + String(left%60).padStart(2,"0"); restArc.style.strokeDashoffset = (94.25*(1-left/total)).toFixed(2); };
-    tick(); restTimer = setInterval(function(){ left -= 1; if(left<=0){ clearInterval(restTimer); restBox.classList.add("hide"); buzz([20,60,20]); return; } tick(); }, 1000);
+    var total = 90, left = total; clearInterval(restTimer);
+    var draw = function(first){
+      var done = left <= 0;
+      restSlot.innerHTML = '<div class="rest soft r20'+(done?" done":"")+'"'+(first?'':' style="animation:none"')+'><div class="rest-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" class="bg"/><circle cx="22" cy="22" r="20" class="fg" stroke-dasharray="'+RING.toFixed(2)+'" stroke-dashoffset="'+(RING*(1-left/total)).toFixed(2)+'" style="'+(done?'stroke:#32D282':'')+'"/></svg></div>'+
+        '<div class="rest-txt"><div class="l"'+(done?' style="color:#32D282"':'')+'>'+(done?"Готово!":"Отдых")+'</div><div class="v"'+(done?' style="font-size:22px"':'')+'>'+(done?"Приступай к подходу":Math.floor(left/60)+":"+String(left%60).padStart(2,"0"))+'</div></div>'+
+        (done?'':'<button class="done-pill" type="button" id="restSkip">Пропустить</button>')+'</div>';
+    };
+    draw(true);
+    restTimer = setInterval(function(){ left -= 1; if(left <= 0){ clearInterval(restTimer); draw(false); buzz([20,60,20]); setTimeout(function(){ restSlot.innerHTML=""; }, 2500); return; } draw(false); }, 1000);
   }
-  $("restSkip").onclick = function(){ clearInterval(restTimer); restBox.classList.add("hide"); buzz(8); };
-
-  // Удержание кнопки ± — значение бежит быстрее, как в приложении.
-  var hold = null;
-  function step(btn){
-    var setEl = btn.closest(".set"), i = +setEl.dataset.i, k = btn.parentElement.dataset.k, d = +btn.dataset.d, s = sets[i];
-    if(k==="w") s.w = Math.max(0, Math.min(300, s.w + d*STEP_W)); else s.r = Math.max(1, Math.min(50, s.r + d));
-    var b = btn.parentElement.querySelector("b"); b.textContent = k==="w" ? fmt(s.w) : s.r; b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
-    buzz(6); if(s.done) totals();
+  restSlot.addEventListener("click", function(e){ if(e.target.id === "restSkip"){ clearInterval(restTimer); restSlot.innerHTML = ""; buzz(8); } });
+  // Фокус в карточке — подчёркивание и «Готово», как в приложении
+  list.addEventListener("focusin", function(e){ var c = e.target.closest(".set-card"); [].forEach.call(list.children, function(x){ x.classList.toggle("editing", x === c); }); });
+  list.addEventListener("focusout", function(){ setTimeout(function(){ var a = document.activeElement; if(!a || !list.contains(a)) [].forEach.call(list.children, function(x){ x.classList.remove("editing"); }); }, 120); });
+  list.addEventListener("input", function(e){ var inp = e.target; if(!inp.dataset.k) return; var i = +inp.closest(".set-card").dataset.i;
+    inp.value = inp.value.replace(inp.dataset.k === "r" ? /[^0-9]/g : /[^0-9.,]/g, "").slice(0, 6); sets[i][inp.dataset.k] = inp.value; totals(); });
+  list.addEventListener("keydown", function(e){ if(e.key !== "Enter") return; var inp = e.target; e.preventDefault();
+    if(inp.dataset.k === "w") inp.closest(".set-card").querySelector('[data-k="r"]').focus(); else done(+inp.closest(".set-card").dataset.i); });
+  function done(i){
+    var s = sets[i]; buzz(14);
+    if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    if(!valid(s)){ var c = list.children[i]; var f = c && c.querySelector(num(s.w) > 0 ? '[data-k="r"]' : '[data-k="w"]'); if(f){ f.animate && f.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:260}); } return; }
+    if(!s.fired){ s.fired = true; startRest(); }
+    if(i === sets.length - 1) setTimeout(addSet, 150);
   }
-  list.addEventListener("pointerdown", function(e){
-    var btn = e.target.closest(".stp button"); if(!btn) return; e.preventDefault(); step(btn);
-    var n = 0; clearTimeout(hold); hold = setTimeout(function rep(){ step(btn); n++; hold = setTimeout(rep, n>6 ? 60 : 120); }, 380);
-  });
-  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ list.addEventListener(ev, function(){ clearTimeout(hold); }); });
   list.addEventListener("click", function(e){
-    var ok = e.target.closest(".ok"); if(!ok) return;
-    var setEl = ok.closest(".set"), i = +setEl.dataset.i, s = sets[i]; s.done = !s.done;
-    setEl.classList.toggle("done", s.done); buzz(s.done ? 16 : 8); totals();
-    if(s.done){ startRest(); if(i === sets.length-1 && sets.length < 5) setTimeout(function(){ addSet(); }, 260); }
+    var c = e.target.closest(".set-card"); if(!c) return; var i = +c.dataset.i;
+    if(e.target.closest(".done-pill")) return done(i);
+    if(e.target.closest(".trash")){ buzz(8); if(sets.length <= 1){ sets[0] = {w:"",r:""}; render(); return; }
+      sets.splice(i,1); c.style.transition = "opacity .25s, transform .25s"; c.style.opacity = "0"; c.style.transform = "scale(.94)"; setTimeout(function(){ c.remove(); renumber(); totals(); }, 240); }
   });
-  function addSet(){ var last = sets[sets.length-1] || {w:57.5,r:8}; sets.push({w:last.w,r:last.r,done:false}); list.appendChild(row(sets[sets.length-1], sets.length-1)); buzz(8); }
+  function addSet(){ sets.push({w:"",r:""}); var el = card(sets[sets.length-1], sets.length-1, true); list.appendChild(el); buzz(8); totals();
+    var r = el.getBoundingClientRect(); if(r.bottom > window.innerHeight - 20) window.scrollBy({top: r.bottom - window.innerHeight + 40, behavior: "smooth"}); }
   $("addSet").onclick = function(){ addSet(); };
 
   fin.onclick = function(){
-    var d = sets.filter(function(s){return s.done;}); if(!d.length) return;
-    var maxW = Math.max.apply(null, d.map(function(s){return s.w;})), rec = maxW > BEST;
-    var vol = Math.round(d.reduce(function(a,s){return a+s.w*s.r;},0));
-    clearInterval(restTimer); restBox.classList.add("hide");
+    var d = sets.filter(valid); if(!d.length) return;
+    var maxW = Math.max.apply(null, d.map(function(s){return num(s.w);})), rec = maxW > BEST;
+    var vol = Math.round(d.reduce(function(a,s){return a+num(s.w)*num(s.r);},0));
+    clearInterval(restTimer); restSlot.innerHTML = "";
     $("winCup").innerHTML = window.Trophy ? Trophy.html(rec ? "gold" : "silver", {size:150, live:true, axis: rec ? "chest" : undefined}) : "";
     $("winH").textContent = rec ? "Новый рекорд!" : "Тренировка записана!";
     $("winP").innerHTML = rec ? "Было <b>"+fmt(BEST)+" кг</b> → стало <b style=\"color:#ffb340\">"+fmt(maxW)+" кг</b>" : d.length+" "+(d.length===1?"подход":d.length<5?"подхода":"подходов")+" · "+vol.toLocaleString("ru-RU")+" кг объёма";
@@ -406,13 +441,13 @@ h1{margin:18px 0 0;font-size:clamp(38px,10.5vw,68px);line-height:1.02;letter-spa
     $("win").classList.add("on"); requestAnimationFrame(function(){ $("winBar").style.width = pct + "%"; });
     buzz([25,70,40,70,60]); confetti();
   };
-  $("again").onclick = function(){ $("win").classList.remove("on"); $("winBar").style.width = "0"; sets = [{w:57.5,r:8,done:false}]; shown={S:0,R:0,V:0}; render(); buzz(8); };
+  $("again").onclick = function(){ $("win").classList.remove("on"); $("winBar").style.width = "0"; sets = [{w:"60",r:"8",fired:true},{w:"",r:""}]; render(); buzz(8); };
   function confetti(){
     var c = $("conf"), cols = ["#ffb340","#ff9500","#ff6a00","#fff1d6","#ffd36b"], h = "";
     for(var i=0;i<46;i++) h += '<i style="left:'+(Math.random()*100)+'%;background:'+cols[i%5]+';--dx:'+Math.round((Math.random()-.5)*160)+'px;--r:'+Math.round(Math.random()*720)+'deg;animation-delay:'+(Math.random()*.35).toFixed(2)+'s"></i>';
     c.innerHTML = h; setTimeout(function(){ c.innerHTML = ""; }, 2300);
   }
-  sets = [{w:57.5,r:8,done:true},{w:60,r:8,done:false}]; render();
+  sets = [{w:"60",r:"8",fired:true},{w:"",r:""}]; render();
 
   // Появление блоков при прокрутке
   var els = document.querySelectorAll(".reveal");
