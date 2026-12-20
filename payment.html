@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Оплата и возврат — Shape Tracker</title>
+<meta name="theme-color" content="#141416">
+<link rel="icon" href="img/logo.png">
+<style>
+:root{--bg:#141416;--card:#1E1E20;--text:#EDEDEF;--body:#C7C7CC;--muted:#8E8E93;--accent:#FF9500;--stroke:rgba(255,255,255,.08);--round:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--body);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 20px 14px;border-bottom:1px solid var(--stroke)}
+.logo{display:flex;align-items:center;gap:10px;font:700 17px var(--round);color:var(--text);text-decoration:none}
+.logo img{width:28px;height:28px;border-radius:7px}
+.nav a.back{font-size:15px;font-weight:600;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:36px 20px calc(env(safe-area-inset-bottom) + 40px)}
+h1{margin:0;font:700 clamp(28px,6.5vw,38px)/1.12 var(--round);letter-spacing:-.02em;color:var(--text)}
+.upd{margin:10px 0 28px;font-size:14px;color:var(--muted)}
+h2{margin:34px 0 8px;font:700 20px/1.3 var(--round);color:var(--text)}
+p,li{max-width:40em}
+ul,ol{padding-left:1.25em}
+li+li{margin-top:6px}
+.num{counter-reset:p}
+.num>p.n{position:relative;padding-left:2.6em}
+.num>p.n b.k{position:absolute;left:0;font-weight:600;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--stroke);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td b{color:var(--text)}
+.card{margin:18px 0;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--stroke)}
+.card p{margin:4px 0}
+.req{font-size:15px}
+.req b{color:var(--text)}
+footer{max-width:760px;margin:0 auto;padding:22px 20px calc(env(safe-area-inset-bottom) + 28px);border-top:1px solid var(--stroke);font-size:13px;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:12px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--text)}
+footer p{margin:2px 0}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="logo" href="./"><img src="img/logo.png" alt="" width="28" height="28">Shape Tracker</a><a class="back" href="./">На главную</a></nav>
+<main>
+<h1>Оплата, получение доступа и возврат</h1>
+<p class="upd">Действует с 20 декабря 2026 года</p>
+
+<p>На этой странице — как оплатить подписку Shape Tracker, как вы получите доступ и как вернуть деньги. Полные условия — в <a href="oferta.html">публичной оферте</a>.</p>
+
+<h2>Тарифы и цены</h2>
+<table>
+<thead><tr><th>Тариф</th><th>Что входит</th><th>Срок</th><th>Цена</th></tr></thead>
+<tbody>
+<tr><td><b>Pro · месяц</b></td><td>Персональный план тренировок с подходами, повторами и рабочими весами, все тренировки плана, прогрессия нагрузки на 4 недели, карта нагрузки мышц, готовые программы</td><td>30 дней</td><td><b>189&nbsp;₽</b></td></tr>
+<tr><td><b>Pro · год</b></td><td>Всё то же, что в «Pro · месяц»</td><td>365 дней</td><td><b>1&nbsp;390&nbsp;₽</b></td></tr>
+<tr><td><b>Max · месяц</b></td><td>Всё из Pro и AI-тренер — чат, который отвечает на вопросы о тренировках, технике и питании с учётом данных пользователя в Приложении (до 60 сообщений в сутки)</td><td>30 дней</td><td><b>289&nbsp;₽</b></td></tr>
+</tbody></table>
+<p>Иногда в приложении действуют скидки. Окончательная цена всегда показывается на экране оплаты до покупки. Автопродления нет: каждый период вы оплачиваете сами, когда захотите.</p>
+
+<h2>Как оплатить</h2>
+<ol>
+<li>Откройте приложение Shape Tracker в Telegram (<a href="https://t.me/ShapeTrackerappBot">@ShapeTrackerappBot</a>) или на Android.</li>
+<li>Выберите тариф Pro или Max и нажмите кнопку оплаты.</li>
+<li>Откроется защищённая страница платёжного сервиса <b>Robokassa</b>. Оплатите удобным способом: банковской картой МИР, Visa, Mastercard, через Систему быстрых платежей (СБП) или другим способом, доступным на странице.</li>
+<li>После оплаты вернитесь в приложение — платные функции откроются автоматически.</li>
+</ol>
+<p>Данные карты вводятся только на странице Robokassa и передаются по защищённому протоколу. Мы не получаем и не храним данные банковских карт.</p>
+
+<h2>Получение услуги</h2>
+<ul>
+<li>Услуга электронная: доступ к функциям тарифа открывается прямо в приложении. Физическая доставка не производится, стоимость доставки — 0 ₽.</li>
+<li>Доступ открывается автоматически после подтверждения оплаты, обычно в течение нескольких минут, и привязывается к аккаунту, из которого вы платили.</li>
+<li>Срок доступа отсчитывается с момента оплаты: 30 дней для месячных тарифов и 365 дней для годового.</li>
+<li>Если доступ не появился в течение 24 часов, нажмите «Восстановить покупку» в приложении или напишите нам.</li>
+</ul>
+
+<h2>Чек</h2>
+<p>Мы работаем как самозанятые: после оплаты формируется чек по налогу на профессиональный доход и отправляется на e-mail или телефон, указанный при оплате.</p>
+
+<h2>Возврат денег</h2>
+<ul>
+<li>Вы можете отказаться от подписки в любой момент. Мы вернём деньги за неиспользованные полные дни: цена тарифа ÷ количество дней периода × количество оставшихся дней.</li>
+<li>Если доступ не открылся или не работал по нашей вине, вернём всю сумму или продлим доступ на срок простоя — на ваш выбор.</li>
+<li>Как вернуть: напишите на <a href="mailto:alexeygalievv@gmail.com">alexeygalievv@gmail.com</a>, укажите дату и сумму оплаты, тариф и ваш аккаунт (например, имя пользователя в Telegram). Мы рассмотрим заявление в течение 10 дней.</li>
+<li>Деньги возвращаются тем же способом, которым вы платили, в течение 10 дней после решения. Срок зачисления на карту зависит от вашего банка.</li>
+<li>Если оплата была через платёжные инструменты Telegram, возврат проходит по правилам Telegram.</li>
+</ul>
+
+<h2>Контакты</h2>
+<div class="card req">
+<p><b>Исполнитель:</b> Галиев Алексей Юрьевич</p>
+<p><b>Статус:</b> физическое лицо — плательщик налога на профессиональный доход (самозанятый)</p>
+<p><b>ИНН:</b> 345947188258</p>
+<p><b>Телефон:</b> <a href="tel:+79599636191">+7 959 963-61-91</a></p>
+<p><b>E-mail:</b> <a href="mailto:alexeygalievv@gmail.com">alexeygalievv@gmail.com</a></p>
+<p><b>Сайт:</b> <a href="https://shape-tracker.ru/">https://shape-tracker.ru/</a></p>
+</div>
+
+</main>
+<footer>
+<nav><a href="./#pricing">Тарифы</a><a href="payment.html">Оплата и возврат</a><a href="oferta.html">Публичная оферта</a><a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Условия использования сайта</a></nav>
+<p>Исполнитель: самозанятый Галиев Алексей Юрьевич, ИНН 345947188258, плательщик налога на профессиональный доход.</p>
+<p>Телефон: <a href="tel:+79599636191">+7 959 963-61-91</a> · E-mail: <a href="mailto:alexeygalievv@gmail.com">alexeygalievv@gmail.com</a></p>
+<p>© 2026 Shape Tracker</p>
+</footer>
+</body>
+</html>
