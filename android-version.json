@@ -1,7 +1,7 @@
 {
-  "versionCode": 7,
-  "versionName": "1.0.6",
+  "versionCode": 8,
+  "versionName": "1.0.7",
   "url": "https://shape-tracker.ru/download/ShapeTracker.apk",
-  "notes": "• Перенос подписки из Telegram: Настройки → «Перенести подписку из Telegram»\n• Исправления и улучшения",
+  "notes": "• Перенос из Telegram: тренировки, замеры, план, профиль и подписка\n  Настройки → «Перенести данные из Telegram»",
   "minVersionCode": 0
 }
