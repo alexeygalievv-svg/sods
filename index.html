@@ -24,7 +24,7 @@
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="910">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Shape Tracker", "url": "https://shape-tracker.ru/", "inLanguage": "ru"}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Shape Tracker", "applicationCategory": "HealthApplication", "operatingSystem": "iOS 17+, Android 7+", "description": "Дневник тренировок: запись подходов за секунды, персональный план для зала, карта нагрузки мышц, кубки за прогресс и AI-тренер.", "url": "https://shape-tracker.ru/", "image": "https://shape-tracker.ru/hero.jpg", "inLanguage": "ru", "downloadUrl": ["https://apps.apple.com/us/app/shape-tracker/id6761523212", "https://shape-tracker.ru/android.html"], "offers": [{"@type": "Offer", "name": "Бесплатная версия", "price": "0", "priceCurrency": "RUB"}, {"@type": "Offer", "name": "Pro на 30 дней", "price": "189", "priceCurrency": "RUB"}, {"@type": "Offer", "name": "Pro на 365 дней", "price": "1390", "priceCurrency": "RUB"}, {"@type": "Offer", "name": "Max на 30 дней", "price": "289", "priceCurrency": "RUB"}], "author": {"@type": "Person", "name": "Галиев Алексей Юрьевич"}}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Shape Tracker", "url": "https://shape-tracker.ru/", "inLanguage": "ru"}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Shape Tracker", "applicationCategory": "HealthApplication", "operatingSystem": "iOS 17+, Android 7+", "description": "Дневник тренировок: запись подходов за секунды, персональный план для зала, карта нагрузки мышц, кубки за прогресс и AI-тренер.", "url": "https://shape-tracker.ru/", "image": "https://shape-tracker.ru/hero.jpg", "inLanguage": "ru", "downloadUrl": ["https://apps.apple.com/app/id6761523212", "https://shape-tracker.ru/android.html"], "offers": [{"@type": "Offer", "name": "Бесплатная версия", "price": "0", "priceCurrency": "RUB"}, {"@type": "Offer", "name": "Pro на 30 дней", "price": "189", "priceCurrency": "RUB"}, {"@type": "Offer", "name": "Pro на 90 дней", "price": "449", "priceCurrency": "RUB"}, {"@type": "Offer", "name": "Pro на 365 дней", "price": "1390", "priceCurrency": "RUB"}, {"@type": "Offer", "name": "Max на 30 дней", "price": "289", "priceCurrency": "RUB"}], "author": {"@type": "Person", "name": "Галиев Алексей Юрьевич"}}]</script>
 <style>
 :root{
   --bg:#141416; --card:#1E1E20; --text:#EDEDEF; --muted:#8E8E93; --dim:#6C6C72;
@@ -32,7 +32,7 @@
   --round: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .wrap{position:relative;max-width:1080px;margin:0 auto;padding:0 20px calc(env(safe-area-inset-bottom) + 32px)}
@@ -43,27 +43,88 @@ a{color:inherit}
 .logo img{width:28px;height:28px;border-radius:7px}
 .nav-cta{font-size:15px;font-weight:600;color:var(--accent);text-decoration:none;padding:8px 2px}
 
-/* первый экран: заголовок + живое демо */
-.hero{display:grid;gap:40px;padding:40px 0 24px}
-h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.025em;max-width:13ch}
-.sub{margin:18px 0 0;max-width:34em;font-size:17px;line-height:1.5;color:var(--muted)}
-.ctas{display:grid;gap:10px;margin-top:26px;max-width:400px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 20px;white-space:nowrap;border-radius:16px;font-size:17px;font-weight:600;text-decoration:none;transition:transform .15s ease;-webkit-tap-highlight-color:transparent}
+/* Первый экран */
+html{scroll-padding-top:76px}
+.nav-links,.req,.telegram,.qr,.plan-head,.exercise,.try-link,.btn{display:flex;align-items:center}
+.nav-links{gap:22px;font-size:15px}
+.nav-links a{text-decoration:none}
+.hero,.practice{display:grid;align-items:center;gap:32px}
+.hero{padding:42px 0 52px}
+.hero-txt,.instructions,.plan-preview,.hero-demo,.phone{min-width:0}
+h1{margin:0;font:750 clamp(30px,9vw,57px)/1.07 var(--round);letter-spacing:-.036em;text-wrap:balance}
+h1 em{display:block;color:#ffab30;font-style:normal}
+.sub{margin:18px 0 0;max-width:28em;font-size:clamp(16px,1.55vw,19px);line-height:1.45;color:#b8b8bf;text-wrap:pretty}
+.ctas,.req{max-width:440px}
+.ctas{display:grid;gap:10px;margin-top:24px}
+.btn{justify-content:center;gap:9px;padding:15px 12px;min-height:54px;border-radius:16px;font-size:16px;font-weight:650;text-align:center;text-decoration:none;transition:transform .15s ease;-webkit-tap-highlight-color:transparent}
 .btn svg{width:19px;height:19px;fill:currentColor;flex:none}
-.btn:active{transform:scale(.97)}
-.btn-main{background:var(--accent);color:#000}
+.btn:active,.plan-days button:active{transform:scale(.97)}
+.btn-main{background:linear-gradient(105deg,#ff9500,#ffc242);color:#110c03}
 .btn-dark{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
 .btn-dark svg{fill:#3ddc84}
-.req{margin:14px 0 0;font-size:14px;line-height:1.45;color:var(--dim);max-width:30em}
-.hero-demo{display:grid;justify-items:center;gap:14px}
-.hero .phone{margin:0}
-.phone-cap{margin:0;max-width:340px;font-size:14px;line-height:1.45;color:var(--muted);text-align:center}
-@media (min-width:920px){
-  .hero{grid-template-columns:1fr 410px;align-items:center;padding-top:64px;gap:56px}
-  .ctas{grid-template-columns:auto auto;justify-content:start;max-width:none}
-  .ctas .btn{padding:16px 24px}
+.req{gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:8px;font-size:14px;color:#a8a8af}
+.telegram,.req .alternate{min-height:44px;text-decoration:none}
+.telegram{gap:7px;color:#d9d9df;font-weight:550}
+.telegram svg{color:#49b6f9}
+.req .alternate{font-size:14px;background:none;border:none;padding:0;color:inherit;font-weight:500}
+.alternate svg,[data-platform] .qr{display:none}
+.qr{display:none;gap:14px;margin-top:22px;font-size:14px;line-height:1.45;color:#b7b7bf}
+.qr img{border-radius:11px}
+.plan-preview{position:relative;padding:clamp(14px,4vw,25px);border:1px solid #494340;border-radius:30px;background:linear-gradient(170deg,#282728,#19191b 65%);box-shadow:0 20px 60px #0005,0 -10px 60px #ff96000b}
+.plan-head{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.plan-head strong{font:700 clamp(18px,4.6vw,23px) var(--round);letter-spacing:-.02em}
+.plan-head span{font-size:13px;font-weight:600;color:#ffb13c}
+.plan-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:20px 0 24px}
+.plan-days>*{display:grid;place-items:center;position:relative;height:54px;border-radius:14px;color:#93939b;font:600 14px var(--round)}
+.plan-days button{padding:0 0 6px;cursor:pointer;background:#362b1e;border:1px solid #996322;color:#ffb33f;transition:background .18s}
+.plan-days button:after{content:"";position:absolute;bottom:8px;width:5px;height:5px;border-radius:50%;background:currentColor}
+.plan-days button[aria-pressed=true]{color:#150e02;background:#ffab23;border-color:transparent}
+.plan-day h3{margin:0 0 12px;font:650 17px var(--round)}
+.exercise{gap:12px;padding:8px 12px;margin-top:9px;border-radius:18px;background:linear-gradient(130deg,#303033,#232326);box-shadow:inset 0 1px 0 #ffffff17,0 5px 12px #0002;font:600 16px/1.2 var(--round)}
+.exercise img{width:clamp(50px,15vw,70px);height:auto;object-fit:contain;flex:none}
+.exercise small{display:block;font:500 14px/1.25 var(--round);margin-top:5px;color:#c0c0c6}
+.exercise i{font-style:normal;margin:0 3px}
+.exercise b{color:#ffb740}
+.try-link{justify-content:center;gap:10px;text-decoration:none;font-weight:600;color:#ffb43c;font-size:15px;padding:20px 0 2px}
+.try-link span{font-size:22px}
+.practice{border-top:1px solid var(--stroke)}
+.hero-demo{display:grid;justify-items:center}
+.hero-demo .phone{margin:0}
+@media(prefers-reduced-motion:no-preference){.plan-day:not([hidden]){animation:apUp .25s ease-out}}
+@media(max-width:540px){
+  .hero{padding:32px 0 44px;gap:20px}
+  .plan-head strong{font-size:18px}
+  .exercise{font-size:15px;padding:7px 10px}
+  .plan-days{margin:15px 0 18px}
+  .plan-days>*{height:46px;border-radius:12px}
+  .plan-days button:after{bottom:6px}
 }
-
+@media(max-width:370px){
+  .nav-links{gap:12px;font-size:13px}
+  .logo{gap:6px;font-size:15px}
+  .nav-cta{font-size:13px}
+  .plan-head{gap:4px}
+  .plan-head strong{font-size:16px}
+  .plan-head span{font-size:11px}
+  .exercise{font-size:14px;gap:7px}
+  .try-link{font-size:14px}
+  .btn{font-size:15px}
+  .req{gap:6px}
+}
+@media(min-width:541px){
+  html:not([data-platform]) .ctas{grid-template-columns:1fr 1fr}
+  .qr{display:flex}
+}
+@media(min-width:541px) and (max-width:919px){
+  .hero,.practice{max-width:520px;margin-inline:auto}
+  .qr{display:none}
+}
+@media(min-width:920px){
+  .hero,.practice{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:clamp(40px,6vw,80px)}
+  .hero{padding:clamp(50px,8vh,96px) 0}
+  h1{font-size:clamp(46px,4.8vw,60px)}
+  .exercise{font-size:17px}
+}
 /* секции */
 .sec{padding:72px 0 8px}
 .sec h2{margin:0;font:700 clamp(27px,6.4vw,38px)/1.1 var(--round);letter-spacing:-.02em;max-width:18ch}
@@ -71,7 +132,7 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
 
 /* интерактивная демо — точная копия экрана записи подходов из приложения */
 .phone{position:relative;margin:30px auto 0;width:min(390px,100%);border-radius:46px;padding:11px;background:linear-gradient(160deg,#2c2c30,#0e0e10 40%,#1b1b1e);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 40px 100px rgba(0,0,0,.7);text-align:left}
-.screen{position:relative;border-radius:36px;overflow:hidden;min-height:600px}
+.screen{position:relative;border-radius:36px;overflow:hidden}
 .app{--bg:#141416;--card:#1E1E20;--card-top:#222224;--button:#2A2A2E;--label:#C7C7C7;--secondary:rgba(235,235,245,.6);--tertiary:rgba(235,235,245,.3);--gray4:#3A3A3C;--gray5:#2C2C2E;--accent:#FF9500;--accent2:#FFC83C;--green:#32D282;--red:#FF453A;--grad:linear-gradient(90deg,#FF9500,#FFC83C);
   background:var(--bg);color:var(--label);font:17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;padding:16px 16px 18px;display:grid;gap:16px;align-content:start}
 .app *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -161,7 +222,6 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
 .sv{display:grid;gap:12px;width:100%}
 .sv-top{display:flex;align-items:center;gap:13px;padding:2px 2px 0}
 .sv-badge{position:relative;width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(50,210,130,.12);color:#32D282}
-.sv-badge.is-rec{background:rgba(255,149,0,.12);color:#FF9500}
 .sv-badge svg.rg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .sv-badge circle{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:126;animation:svRing .6s .05s cubic-bezier(.3,.8,.3,1) both}
 .sv-badge i{display:grid;width:19px;height:19px;animation:svPop .45s .45s cubic-bezier(.34,1.7,.64,1) both}
@@ -174,8 +234,6 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
 .sv-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .sv-h span{font-size:15px;font-weight:600;color:#C7C7C7}
 .sv-h small{font-size:12px;color:rgba(235,235,245,.6)}
-.sv-rec{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 14px;border-radius:14px;background:rgba(255,149,0,.08);border:1px solid rgba(255,149,0,.18);font-size:15px;font-variant-numeric:tabular-nums;color:rgba(235,235,245,.6)}
-.sv-rec b{color:#FF9500}
 .sv-map{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .sv-map .bm{position:relative;height:178px}
 .sv-map .bm img,.sv-map .bm i,.sv-map .bm .scan{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -184,8 +242,7 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
 .sv-map .bm .scan{display:block;pointer-events:none;opacity:0;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
   background:linear-gradient(180deg,transparent,rgba(255,170,60,.28) 80%,transparent) no-repeat;background-size:100% 26%;animation:svScan 1.4s .3s ease-in-out both}
 .sv-mus{display:grid;gap:8px}
-.sv-m{display:grid;grid-template-columns:minmax(0,1fr) 40% 36px;align-items:center;gap:10px;font-size:13px;color:#C7C7C7;animation:svUp .4s var(--dl) both}
-.sv-m span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv-m{display:grid;grid-template-columns:110px 1fr 38px;align-items:center;gap:7px;font-size:13px;color:#C7C7C7;animation:svUp .4s var(--dl) both}
 .sv-m .trk{height:6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}
 .sv-m .trk i{display:block;height:100%;width:var(--w);border-radius:3px;transform-origin:left;animation:svBar .8s calc(var(--dl) + .1s) cubic-bezier(.2,.8,.2,1) both}
 .sv-m b{text-align:right;font-weight:600;color:rgba(235,235,245,.6);font-variant-numeric:tabular-nums}
@@ -200,10 +257,7 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
 .sv-ch .halo{fill:rgba(50,210,130,.28);opacity:0;transform-box:fill-box;transform-origin:center;animation:svHalo 1.8s 2.3s ease-out 3}
 .sv-ch .tag rect{fill:#2A2A2D;stroke:rgba(255,255,255,.08)}
 .sv-ch .tag text{fill:#fff;font:700 12px ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.sv-note{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(235,235,245,.6);animation:svUp .4s 2s both}
-.sv-note.up{color:#32D282;font-weight:600}
-.sv-note i{width:20px;height:20px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(50,210,130,.15)}
-.sv-note i svg{width:10px;height:10px}
+.sv-note{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(235,235,245,.6);animation:svUp .4s .8s both}
 .sv-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
 .sv-cta .btn{padding:12px 10px;font-size:14px;border-radius:14px;box-shadow:none;white-space:nowrap;min-width:0}
 .sv-cta .btn svg{width:16px;height:16px}
@@ -263,8 +317,6 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
 .price li+li{margin-top:4px}
 .pay-notes{margin-top:18px;display:grid;gap:6px;font-size:14px;line-height:1.5;color:var(--muted);max-width:52em}
 .pay-notes a{color:var(--text)}
-.pay-methods{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.pay-methods span{padding:5px 10px;border-radius:8px;border:1px solid var(--stroke);font-size:13px;font-weight:700;color:var(--text)}
 .site-info{margin-top:32px;padding-top:16px;border-top:1px solid var(--stroke);font-size:13px;line-height:1.55;color:var(--muted)}
 .site-info h3{margin:0 0 6px;font-size:13px;color:var(--text)}
 .site-info p{margin:4px 0}
@@ -333,29 +385,102 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
 .cup-glow{animation:none;opacity:.6}
 .cup-name,.cup-axis{text-align:center}
 .cup-name{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--text);font:700 26px var(--round)}
-.price li.soon{color:#8E8E93;font-size:14px}
+.price.max{grid-column:1/-1;align-items:start;gap:14px}
+.price.max h3{margin-bottom:10px}
+.price.max p{margin:0;color:#b8b8bf;line-height:1.5}
+.price-link{margin-top:auto;color:#54df99;font-size:15px;padding-top:8px}
+.price ul,.pay-notes,.sec .lead{color:#b0b0b8}
+.pay-notes p{margin:4px 0}
+@media(min-width:580px){.price.max{flex-direction:row;align-items:center;gap:36px}.price.max div{flex:none}}
+.sv-map .bm img{filter:brightness(2.7)}
+.sv-mus{grid-template-columns:minmax(0,1fr)}
+.sv .exn{white-space:normal;overflow-wrap:anywhere}
+.sv,.sv-card{min-width:0;grid-template-columns:minmax(0,1fr)}
+[data-platform] .sv-cta{grid-template-columns:1fr}
+#demo.showing-result{display:block;padding:0}
+#demo.showing-result>:not(#win){display:none}
+#win.on{position:relative;overflow:visible}
+#win:not(.on){display:none}
+#demo,.app .section,.app .ex-list,.app .set-card,.app .ex-total{grid-template-columns:minmax(0,1fr)}
+#demo .hint{color:#bbb}
+.app .ext-t b{white-space:normal;overflow-wrap:anywhere}
+.app .ext-t{grid-template-columns:minmax(0,1fr)}
+.app .fld input{min-width:0}
+@media(max-width:390px){
+  #demo{padding:12px}
+  #demo.showing-result{padding:0}
+  .app .rest{padding:12px;gap:8px}
+  .app .rest-ring,.app .rest-ring svg{width:36px;height:36px}
+  .app .rest-txt .v{font-size:21px}
+  #demo .rest .done-pill{font-size:13px;padding:10px}
+  .app .fields{gap:8px}
+  .app .set-card,.app .pad{padding:12px}
+  .app .ext-t{padding:10px 6px}
+  .app .ext-t b{font-size:20px}
+  .app .ext-t span{font-size:12px}
+  .app .ex-head{gap:10px}
+  .app .save-btn{font-size:16px;padding:15px 6px}
+  .app .ex-head .title{font-size:19px}
+}
+#demo .done-pill{font-size:14px;padding:10px 18px}
+#demo .set-card:not(.filled) .done-row{display:flex}
+@media(max-width:370px){.sv-cta{grid-template-columns:1fr}.sv-m{font-size:12px}.app .ex-head .title{font-size:18px}.sv-h{flex-wrap:wrap}}
+
 </style>
 </head>
 <body>
 <main class="wrap">
   <nav class="nav">
     <a class="logo" href="#top"><img src="img/logo.png" alt="" width="28" height="28">Shape Tracker</a>
-    <a class="nav-cta" href="#get">Скачать</a>
+    <div class="nav-links"><a href="#pricing">Тарифы</a><a class="nav-cta" href="#get">Скачать</a></div>
   </nav>
 
   <header class="hero" id="top">
     <div class="hero-txt">
-      <h1>Качайся по плану и смотри, как растёшь</h1>
-      <p class="sub">Shape Tracker — дневник тренировок. Подход записывается за пару секунд, план подстраивается под твою цель, а рабочие веса растут на графиках.</p>
+      <h1>Что делать в&nbsp;зале <em>и&nbsp;какой вес взять?</em></h1>
+      <p class="sub">Shape Tracker составит план на&nbsp;4&nbsp;недели и&nbsp;подберёт рабочие веса по&nbsp;твоим прошлым тренировкам.</p>
       <div class="ctas">
-        <a class="btn btn-main" href="https://apps.apple.com/us/app/shape-tracker/id6761523212?l=ru" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Скачать в App Store</span></a>
-        <a class="btn btn-dark" href="android.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.87 3.23a11.43 11.43 0 00-9.82 0L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.78 10.78 0 001 18h22a10.78 10.78 0 00-5.4-8.52zM7 15.25A1.25 1.25 0 118.25 14 1.25 1.25 0 017 15.25zm10 0A1.25 1.25 0 1118.25 14 1.25 1.25 0 0117 15.25z"/></svg><span>Открыть на Android</span></a>
+        <a class="btn btn-main ios" href="https://apps.apple.com/app/id6761523212?l=ru" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Скачать в App Store</span></a>
+        <a class="btn btn-dark android" href="android.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.87 3.23a11.43 11.43 0 00-9.82 0L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.78 10.78 0 001 18h22a10.78 10.78 0 00-5.4-8.52zM7 15.25A1.25 1.25 0 118.25 14 1.25 1.25 0 017 15.25zm10 0A1.25 1.25 0 1118.25 14 1.25 1.25 0 0117 15.25z"/></svg><span>Скачать на Android</span></a>
       </div>
-      <p class="req">Нужен iPhone с iOS 17 или новее. Android-приложение — Android 7 и новее. Есть и <a href="https://t.me/ShapeTrackerappBot" target="_blank" rel="noopener">версия в Telegram</a>.</p>
+      <div class="req"><a class="telegram" href="https://t.me/ShapeTrackerappBot" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.7 3.5 18.3 20c-.2 1.2-1 1.4-2 .8l-5.2-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.3L18 5.6c.4-.4-.1-.6-.6-.3L5.1 13 0.9 11.6c-1.1-.4-1.1-1.2.3-1.7L20 2.6c1-.4 1.9.2 1.7.9Z"/></svg>Открыть в Telegram</a>
+      <span class="systems">iOS 17+ · Android 7+</span></div>
+      <div class="qr"><img src="img/download-qr.svg" alt="QR-код для скачивания Shape Tracker" width="92" height="92"><span>Наведи камеру телефона,<br>чтобы скачать приложение</span></div>
+    </div>
+    <div class="plan-preview" role="group" aria-label="Пример плана тренировок">
+      <div class="plan-head"><strong>План тренировок</strong><span>Неделя 1 из 4</span></div>
+      <div class="plan-days" role="group" aria-label="Дни тренировок"><button type="button" aria-pressed="true" aria-controls="day0" aria-label="Пн, Грудь и спина">Пн</button><span>Вт</span><button type="button" aria-pressed="false" aria-controls="day2" aria-label="Ср, Ноги и ягодицы">Ср</button><span>Чт</span><button type="button" aria-pressed="false" aria-controls="day4" aria-label="Пт, Всё тело">Пт</button><span>Сб</span><span>Вс</span></div>
+      <div aria-live="polite"><div class="plan-day" id="day0">
+          <h3>Грудь и спина</h3>
+          <div class="exercise"><img src="img/chest_1.webp" width="70" height="70" alt=""><div>Жим штанги лёжа<small>3 × 8 <i>·</i> <b>60 кг</b></small></div></div>
+          <div class="exercise"><img src="img/back_3.webp" width="70" height="70" alt=""><div>Тяга штанги в наклоне<small>3 × 10 <i>·</i> <b>45 кг</b></small></div></div>
+          <div class="exercise"><img src="img/back_5.webp" width="70" height="70" alt=""><div>Тяга верхнего блока<small>3 × 12 <i>·</i> <b>40 кг</b></small></div></div>
+        </div>
+        <div class="plan-day" id="day2" hidden>
+          <h3>Ноги и ягодицы</h3>
+          <div class="exercise"><img src="img/legs_1.webp" width="70" height="70" alt="" loading="lazy"><div>Приседания со штангой<small>3 × 8 <i>·</i> <b>65 кг</b></small></div></div>
+          <div class="exercise"><img src="img/legs_3.webp" width="70" height="70" alt="" loading="lazy"><div>Румынская тяга<small>3 × 10 <i>·</i> <b>50 кг</b></small></div></div>
+          <div class="exercise"><img src="img/glutes_1.webp" width="70" height="70" alt="" loading="lazy"><div>Ягодичный мост<small>3 × 12 <i>·</i> <b>55 кг</b></small></div></div>
+        </div>
+        <div class="plan-day" id="day4" hidden>
+          <h3>Всё тело</h3>
+          <div class="exercise"><img src="img/legs_2.webp" width="70" height="70" alt="" loading="lazy"><div>Жим ногами<small>3 × 10 <i>·</i> <b>90 кг</b></small></div></div>
+          <div class="exercise"><img src="img/shoulders_1.webp" width="70" height="70" alt="" loading="lazy"><div>Жим гантелей сидя<small>3 × 10 <i>·</i> <b>12 кг</b></small></div></div>
+          <div class="exercise"><img src="img/biceps_4.webp" width="70" height="70" alt="" loading="lazy"><div>Сгибания рук с гантелями<small>3 × 12 <i>·</i> <b>8 кг</b></small></div></div>
+        </div></div>
+      <a class="try-link" href="#try">Попробовать записать подход <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <section class="sec practice" id="try">
+    <div class="instructions">
+      <h2>Запиши подход прямо здесь</h2>
+      <p class="lead">Попробуй на примере жима лёжа. Укажи вес и повторы, затем нажми «Готово». Запустится таймер отдыха.</p>
+      <p class="lead">Заверши упражнение, чтобы увидеть объём тренировки и нагрузку на мышцы.</p>
     </div>
     <div class="hero-demo">
       <div class="phone"><div class="screen app" id="demo">
-      <div class="ex-head soft pad"><img src="img/chest_1.webp" alt=""><div><div class="title">Жим штанги лежа</div><div class="group-name">Грудь</div></div></div>
+      <div class="ex-head soft pad"><img src="img/chest_1.webp" alt=""><div><div class="title">Жим штанги лёжа</div><div class="group-name">Грудь</div></div></div>
       <div id="rest-slot"></div>
       <div class="section"><div class="section-head"><h2 class="headline">Подходы</h2><button class="add-btn" type="button" id="addSet" aria-label="Добавить подход"><svg class="icon-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 7v10M7 12h10" stroke="#141416" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
         <div class="ex-list" id="sets"></div>
@@ -365,9 +490,8 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
       <div class="win" id="win" aria-live="polite"><div class="sv" id="sv"></div></div>
       <div class="conf" id="conf"></div>
     </div></div>
-      <p class="phone-cap">Это экран записи подходов из приложения. Введи вес и повторы и нажми «Готово» — начнётся отдых и появится следующий подход.</p>
     </div>
-  </header>
+  </section>
 
   <section class="sec cups" aria-label="Кубки">
     <h2>Кубки за каждую группу мышц</h2>
@@ -396,49 +520,47 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
   <section class="final" id="get">
     <h2>Скачать Shape Tracker</h2>
     <div class="ctas">
-        <a class="btn btn-main" href="https://apps.apple.com/us/app/shape-tracker/id6761523212?l=ru" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Скачать в App Store</span></a>
-        <a class="btn btn-dark" href="android.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.87 3.23a11.43 11.43 0 00-9.82 0L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.78 10.78 0 001 18h22a10.78 10.78 0 00-5.4-8.52zM7 15.25A1.25 1.25 0 118.25 14 1.25 1.25 0 017 15.25zm10 0A1.25 1.25 0 1118.25 14 1.25 1.25 0 0117 15.25z"/></svg><span>Открыть на Android</span></a>
-    </div>
-    <p class="req">Нужен iPhone с iOS 17 или новее. Android-приложение — Android 7 и новее. Есть и <a href="https://t.me/ShapeTrackerappBot" target="_blank" rel="noopener">версия в Telegram</a>.</p>
+        <a class="btn btn-main ios" href="https://apps.apple.com/app/id6761523212?l=ru" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Скачать в App Store</span></a>
+        <a class="btn btn-dark android" href="android.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.87 3.23a11.43 11.43 0 00-9.82 0L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.78 10.78 0 001 18h22a10.78 10.78 0 00-5.4-8.52zM7 15.25A1.25 1.25 0 118.25 14 1.25 1.25 0 017 15.25zm10 0A1.25 1.25 0 1118.25 14 1.25 1.25 0 0117 15.25z"/></svg><span>Скачать на Android</span></a>
+      </div>
+      <div class="req"><a class="telegram" href="https://t.me/ShapeTrackerappBot" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.7 3.5 18.3 20c-.2 1.2-1 1.4-2 .8l-5.2-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.3L18 5.6c.4-.4-.1-.6-.6-.3L5.1 13 0.9 11.6c-1.1-.4-1.1-1.2.3-1.7L20 2.6c1-.4 1.9.2 1.7.9Z"/></svg>Открыть в Telegram</a>
+      <span class="systems">iOS 17+ · Android 7+</span></div>
   </section>
 
   <section class="sec" id="pricing" aria-labelledby="pricing-title">
     <h2 id="pricing-title">Тарифы</h2>
-    <p class="lead">Тарифы для Android и Telegram. На iPhone приложение бесплатное.</p>
+    <p class="lead">Цены для Android и Telegram. На iPhone приложение бесплатное. Автопродления нет.</p>
     <div class="prices">
       <article class="price free">
         <h3>Бесплатно</h3>
         <div class="cost">0&nbsp;₽ <small>без подписки</small></div>
-        <ul>
-          <li>Запись подходов, весов и повторений</li>
-          <li>Таймер отдыха</li>
-          <li>История тренировок</li>
-          <li>Графики прогресса и личные рекорды</li>
-          <li>Кубки за тренировки</li>
-        </ul>
+        <ul><li>Дневник подходов и весов</li><li>Таймер отдыха</li><li>История тренировок</li><li>Графики, рекорды и кубки</li></ul>
+        <a class="price-link" href="#get">Начать бесплатно</a>
       </article>
       <article class="price">
         <h3>Pro · месяц</h3>
         <div class="cost">189&nbsp;₽ <small>/ 30 дней</small></div>
-        <ul><li>Персональный план тренировок с подходами, повторами и весами</li><li>Все тренировки плана и рост нагрузки на 4 недели</li><li>Карта нагрузки мышц</li><li>Готовые программы</li></ul>
+        <ul><li>Всё из бесплатной версии</li><li>План на 4 недели с подходами, повторами и весами</li><li>Карта нагрузки мышц</li><li>Готовые программы</li></ul>
       </article>
       <article class="price">
-        <h3>Pro · год</h3>
-        <div class="cost">1&nbsp;390&nbsp;₽ <small>/ 365 дней</small></div>
-        <ul><li>Всё, что в Pro · месяц</li><li>Выгоднее помесячной оплаты на 39%</li></ul>
+        <h3>Pro · 3 месяца</h3>
+        <div class="cost">449&nbsp;₽ <small>/ 90 дней</small></div>
+        <ul><li>Все функции Pro</li><li>Около 150&nbsp;₽ в месяц</li><li>Экономия 118&nbsp;₽ за 90 дней</li></ul>
       </article>
       <article class="price hot">
-        <span class="tag">AI-тренер</span>
-        <h3>Max · месяц</h3>
-        <div class="cost">289&nbsp;₽ <small>/ 30 дней</small></div>
-        <ul><li>Всё из Pro</li><li>AI-тренер: ответы о тренировках, технике и питании с учётом твоего плана и весов</li><li>До 60 сообщений в сутки</li><li class="soon">Сейчас доступен в Telegram-версии, в Android-приложении — скоро</li></ul>
+        <span class="tag">Выгода 39%</span>
+        <h3>Pro · год</h3>
+        <div class="cost">1&nbsp;390&nbsp;₽ <small>/ 365 дней</small></div>
+        <ul><li>Все функции Pro</li><li>Около 116&nbsp;₽ в месяц</li><li>На 878&nbsp;₽ дешевле, чем 12 оплат по 189&nbsp;₽</li></ul>
+      </article>
+      <article class="price max">
+        <div><h3>Max · месяц</h3><div class="cost">289&nbsp;₽ <small>/ 30 дней</small></div></div>
+        <p>Всё из Pro и AI-тренер Макс. Отвечает на вопросы о технике, тренировках и питании с учётом твоего плана и весов. До 60 сообщений в сутки.</p>
       </article>
     </div>
     <div class="pay-notes">
-      <p>Pro на 90 дней — 449&nbsp;₽. В Telegram тариф доступен сейчас. В Android тариф появится вместе с Max после запуска на сервере.</p>
-      <p>В Android-приложении оплата проходит через защищённую страницу платёжного сервиса Robokassa: банковской картой или через СБП. Доступ открывается автоматически сразу после оплаты, физическая доставка не нужна. Автопродления нет. Чек приходит на e-mail, указанный при оплате.</p>
-      <p>В Telegram-версии оплата проходит через платёжные инструменты Telegram по правилам Telegram.</p>
-      <div class="pay-methods" aria-label="Способы оплаты"><span>МИР</span><span>Visa</span><span>Mastercard</span><span>СБП</span></div>
+      <p>Подписка оформляется в приложении. Выбери тариф в <a href="android.html">версии для Android</a> или <a href="https://t.me/ShapeTrackerappBot" target="_blank" rel="noopener">в Telegram</a>.</p>
+      <p>В Android оплата проходит через Platega. В Telegram способ оплаты указан перед покупкой. Доступ откроется автоматически после подтверждения платежа.</p>
       <p>Подробнее: <a href="payment.html">оплата, получение доступа и возврат</a> · <a href="oferta.html">публичная оферта</a></p>
     </div>
   </section>
@@ -459,6 +581,7 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
   </footer>
 </main>
 
+<script src="landing.js"></script>
 <script src="trophies.js"></script>
 <script>
 (function(){
@@ -514,32 +637,31 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
   sw.innerHTML = '<input type="checkbox" switch>'; document.body.appendChild(sw);
   function buzz(ms){ try{ if(canVib) navigator.vibrate(ms); else sw.click(); }catch(e){} }
 
-  var BEST = 60, LAST = {w:"60", r:"8"};
+  var LAST = {w:"60", r:"8"};
   var $ = function(id){ return document.getElementById(id); };
   var list = $("sets"), restSlot = $("rest-slot"), fin = $("finish"), hint = $("hint");
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>';
-  var ARROW = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5"/></svg>';
   var reduceM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></svg>';
   var sets = [];
   var num = function(v){ var n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : 0; };
-  var fmt = function(w){ return (Math.round(w*10)/10).toString().replace(".", ","); };
-  var valid = function(s){ return num(s.w) > 0 && num(s.r) > 0; };
+  var fmt = function(w){ return (Math.round(w*100)/100).toString().replace(".", ","); };
+  var weightValid = value => /^\d+([.,]\d+)?$/.test(value) && num(value) > 0;
+  var valid = s => weightValid(s.w) && num(s.r) > 0;
   function card(s, i, enter){
     var d = document.createElement("div"); d.className = "set-card soft r18" + (enter ? " enter" : "") + (s.fired && valid(s) ? " filled" : ""); d.dataset.i = i;
     d.innerHTML = '<div class="set-top"><span class="set-title">Подход <span class="n">'+(i+1)+'</span><i class="set-ok" aria-hidden="true">'+CHECK+'</i></span><button class="trash" type="button" aria-label="Удалить подход">'+TRASH+'</button></div>'+
-      '<div class="fields"><div class="fld"><label>Вес (кг)</label><input data-k="w" inputmode="decimal" autocomplete="off" enterkeyhint="next" value="'+s.w+'" placeholder="'+LAST.w+'"></div>'+
-      '<div class="fld"><label>Повторения</label><input data-k="r" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="'+s.r+'" placeholder="'+LAST.r+'"></div></div>'+
+      '<div class="fields"><div class="fld"><label>Вес (кг)</label><input aria-label="Вес в килограммах" data-k="w" inputmode="decimal" autocomplete="off" enterkeyhint="next" value="'+s.w+'" placeholder="'+LAST.w+'"></div>'+
+      '<div class="fld"><label>Повторения</label><input aria-label="Повторения" data-k="r" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="'+s.r+'" placeholder="'+LAST.r+'"></div></div>'+
       '<div class="done-row"><button class="done-pill" type="button">Готово</button></div>';
     return d;
   }
-  function renumber(){ [].forEach.call(list.children, function(c, i){ c.dataset.i = i; c.querySelector(".set-title .n").textContent = i+1; }); }
   function render(){ list.innerHTML = ""; sets.forEach(function(s,i){ list.appendChild(card(s,i,false)); }); totals(); }
+  function pl(n,a,b,c){ n=Math.abs(n)%100; var m=n%10; return n>10&&n<20?c:m===1?a:m>=2&&m<=4?b:c; }
   function totals(){
     var v = sets.filter(valid), reps = v.reduce(function(a,s){return a+num(s.r);},0), vol = v.reduce(function(a,s){return a+num(s.w)*num(s.r);},0);
     var avgW = v.length ? v.reduce(function(a,s){return a+num(s.w);},0)/v.length : 0;
     var box = $("total"), had = box.querySelectorAll(".ext-t b"), old = [].map.call(had, function(b){ return b.textContent; }), wasOff = fin.disabled;
-    var pl = function(n,a,b,c){ n=Math.abs(n)%100; var m=n%10; return n>10&&n<20?c:m===1?a:m>=2&&m<=4?b:c; };
     $("total").innerHTML = v.length ? '<div class="ex-total soft r18"><div class="ext-h">Итого</div><div class="ext-g">'+
       '<div class="ext-t"><b>'+v.length+'</b><span>'+pl(v.length,"подход","подхода","подходов")+'</span></div>'+
       '<div class="ext-t"><b>'+reps+'</b><span>'+pl(reps,"повторение","повторения","повторений")+'</span></div>'+
@@ -549,12 +671,25 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
     var tot = box.querySelector(".ex-total"); if(tot && !old.length) tot.classList.add("in");
     fin.disabled = !v.length; fin.classList.toggle("ready", v.length > 0);
     if(wasOff && v.length){ fin.classList.remove("lit"); void fin.offsetWidth; fin.classList.add("lit"); }
-    hint.textContent = !v.length ? "Нажми на поле и введи вес и повторы" : v.length < 3 ? "Нажми «Готово» — запустится отдых" : "Готово! Жми «Завершить упражнение»";
+    updateHint();
   }
-  // Отдых: как в приложении — кольцо, обратный отсчёт, «Пропустить», в конце «Готово! Приступай к подходу».
-  var restTimer = null, RING = 2*Math.PI*20;
-  function startRest(){
-    var total = 90, left = total; clearInterval(restTimer);
+  var restTimer = null, restClear = null, restingSet = null, RING = 2*Math.PI*20;
+  function updateHint(){
+    hint.textContent = restTimer !== null ? "Идёт отдых. Его можно пропустить." :
+      sets.some(s => valid(s) && !s.fired) ? "Нажми «Готово», чтобы начать отдых" :
+      sets.some(valid) ? "Добавь подход или заверши упражнение" : "Введи вес и количество повторений";
+  }
+  function stopRest(){
+    clearInterval(restTimer);
+    clearTimeout(restClear);
+    restTimer = restClear = restingSet = null;
+    restSlot.replaceChildren();
+    updateHint();
+  }
+  function startRest(set){
+    stopRest();
+    restingSet = set;
+    var total = 90, left = total, end = Date.now() + total*1000;
     var draw = function(first){
       var done = left <= 0;
       restSlot.innerHTML = '<div class="rest soft r20'+(done?" done":"")+'"'+(first?'':' style="animation:none"')+'><div class="rest-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" class="bg"/><circle cx="22" cy="22" r="20" class="fg" stroke-dasharray="'+RING.toFixed(2)+'" stroke-dashoffset="'+(RING*(1-left/total)).toFixed(2)+'" style="'+(done?'stroke:#32D282':'')+'"/></svg></div>'+
@@ -562,43 +697,57 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
         (done?'':'<button class="done-pill" type="button" id="restSkip">Пропустить</button>')+'</div>';
     };
     draw(true);
-    restTimer = setInterval(function(){ left -= 1; if(left <= 0){ clearInterval(restTimer); draw(false); buzz([20,60,20]); setTimeout(function(){ restSlot.innerHTML=""; }, 2500); return; } draw(false); }, 1000);
+    restTimer = setInterval(function(){
+      left = Math.max(0, Math.ceil((end - Date.now())/1000));
+      if(left > 0){
+        restSlot.querySelector(".v").textContent = Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+        restSlot.querySelector(".fg").setAttribute("stroke-dashoffset", RING*(1-left/total));
+        return;
+      }
+      clearInterval(restTimer);
+      restTimer = null;
+      draw(false);
+      updateHint();
+      buzz([20,60,20]);
+      restClear = setTimeout(stopRest, 2500);
+    }, 1000);
+    updateHint();
   }
-  restSlot.addEventListener("click", function(e){ if(e.target.id === "restSkip"){ clearInterval(restTimer); restSlot.innerHTML = ""; buzz(8); } });
+  restSlot.addEventListener("click", function(e){ if(e.target.id === "restSkip"){ stopRest(); buzz(8); } });
   // Фокус в карточке — подчёркивание и «Готово», как в приложении
   list.addEventListener("focusin", function(e){ var c = e.target.closest(".set-card"); [].forEach.call(list.children, function(x){ x.classList.toggle("editing", x === c); }); });
   list.addEventListener("focusout", function(){ setTimeout(function(){ var a = document.activeElement; if(!a || !list.contains(a)) [].forEach.call(list.children, function(x){ x.classList.remove("editing"); }); }, 120); });
   list.addEventListener("input", function(e){ var inp = e.target; if(!inp.dataset.k) return; var i = +inp.closest(".set-card").dataset.i;
-    inp.value = inp.value.replace(inp.dataset.k === "r" ? /[^0-9]/g : /[^0-9.,]/g, "").slice(0, 6); sets[i][inp.dataset.k] = inp.value; inp.closest(".set-card").classList.toggle("filled", Boolean(sets[i].fired && valid(sets[i]))); totals(); });
-  list.addEventListener("keydown", function(e){ if(e.key !== "Enter") return; var inp = e.target; e.preventDefault();
+    inp.value = inp.value.replace(inp.dataset.k === "r" ? /[^0-9]/g : /[^0-9.,]/g, "").slice(0, 6); if(restingSet === sets[i]) stopRest(); sets[i].fired = false; sets[i][inp.dataset.k] = inp.value; inp.closest(".set-card").classList.toggle("filled", Boolean(sets[i].fired && valid(sets[i]))); totals(); });
+  list.addEventListener("keydown", function(e){ if(e.key !== "Enter" || !e.target.dataset.k) return; var inp = e.target; e.preventDefault();
     if(inp.dataset.k === "w") inp.closest(".set-card").querySelector('[data-k="r"]').focus(); else done(+inp.closest(".set-card").dataset.i); });
   function done(i){
     var s = sets[i]; buzz(14);
     if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
-    if(!valid(s)){ var c = list.children[i]; var f = c && c.querySelector(num(s.w) > 0 ? '[data-k="r"]' : '[data-k="w"]'); if(f){ f.animate && f.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:260}); } return; }
-    if(!s.fired){ s.fired = true; startRest(); }
+    if(!valid(s)){ hint.textContent = "Проверь вес и повторы"; var c = list.children[i]; var f = c && c.querySelector(weightValid(s.w) ? '[data-k="r"]' : '[data-k="w"]'); if(f){ f.focus(); !reduceM && f.animate && f.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:260}); } return; }
+    s.fired = true; startRest(s);
     var cc = list.children[i]; if(cc){ cc.classList.remove("flash"); void cc.offsetWidth; cc.classList.add("filled", "flash"); }
-    if(i === sets.length - 1) setTimeout(addSet, 150);
+    if(i === sets.length - 1) addSet();
   }
   list.addEventListener("click", function(e){
     var c = e.target.closest(".set-card"); if(!c) return; var i = +c.dataset.i;
     if(e.target.closest(".done-pill")) return done(i);
-    if(e.target.closest(".trash")){ buzz(8); if(sets.length <= 1){ sets[0] = {w:"",r:""}; render(); return; }
-      sets.splice(i,1); c.style.pointerEvents = "none";
-      var finish = function(){ c.remove(); renumber(); totals(); };
-      if(reduceM || !c.animate) return finish();
-      var h = c.offsetHeight; c.style.overflow = "hidden";
-      c.animate([{height:h+"px",paddingTop:"16px",paddingBottom:"16px",marginTop:"0px",opacity:1,transform:"none"},{height:"0px",paddingTop:"0px",paddingBottom:"0px",marginTop:"-12px",opacity:0,transform:"scale(.94)"}],{duration:300,easing:"cubic-bezier(.32,.72,0,1)",fill:"forwards"}).onfinish = finish; }
+    if(e.target.closest(".trash")){
+      buzz(8);
+      if(sets[i] === restingSet) stopRest();
+      sets.splice(i,1);
+      if(!sets.length) sets.push({w:"",r:""});
+      render();
+    }
   });
   function addSet(){ sets.push({w:"",r:""}); var el = card(sets[sets.length-1], sets.length-1, false); list.appendChild(el); buzz(8); totals();
     if(!reduceM && el.animate){ var h = el.offsetHeight; el.style.overflow = "hidden";
       var an = el.animate([{height:"0px",paddingTop:"0px",paddingBottom:"0px",marginTop:"-12px",opacity:0,transform:"scale(.94) translateY(-6px)"},{height:h+"px",paddingTop:"16px",paddingBottom:"16px",marginTop:"0px",opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.32,.72,0,1)"});
       an.onfinish = an.oncancel = function(){ el.style.overflow = ""; }; }
-    var r = el.getBoundingClientRect(); if(r.bottom > window.innerHeight - 20) window.scrollBy({top: r.bottom - window.innerHeight + 40, behavior: "smooth"}); }
+    var r = el.getBoundingClientRect(); if(r.bottom > window.innerHeight - 20) window.scrollBy({top: r.bottom - window.innerHeight + 40, behavior: reduceM ? "auto" : "smooth"}); }
   $("addSet").onclick = function(){ addSet(); };
 
   // После «Завершить упражнение» — как в приложении: какие мышцы отработал и как растёт рабочий вес. Без кубков и конфетти.
-  var HIST = [50, 52.5, 55, 55, 57.5, 60]; // прошлые тренировки (последняя = BEST)
   var MUS = [["mask_chest_mid",null,"Середина груди",100],["mask_delt_front",null,"Передняя дельта",36],["mask_triceps","mask_triceps_back","Трицепс",27],["mask_chest_lower",null,"Низ груди",18]];
   var heat = function(p){ return "rgb(255,"+Math.round(140+(34-140)*p/100)+",0)"; };
   var heatO = function(p){ return (0.2+0.8*p/100).toFixed(2); };
@@ -613,7 +762,7 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
       '<div class="sv-mus">'+MUS.slice(0,3).map(function(m,i){ return '<div class="sv-m" style="--dl:'+(0.6+i*0.16).toFixed(2)+'s"><span>'+m[2]+'</span><div class="trk"><i style="--w:'+m[3]+'%;background:'+heat(m[3])+'"></i></div><b>'+m[3]+'%</b></div>'; }).join("")+'</div>';
   }
   function growChart(pts){
-    var Wd=300,H=128,T=30,B=12,L=8,R=8, mn=Math.min.apply(null,pts), mx=Math.max.apply(null,pts);
+    var Wd=300,H=128,T=38,B=12,L=8,R=8, mn=Math.min.apply(null,pts), mx=Math.max.apply(null,pts);
     var lo=Math.max(0,mn-(mx-mn||5)*0.6), hi=mx>lo?mx:lo+1;
     var P=pts.map(function(v,i){ return [L+i*(Wd-L-R)/(pts.length-1), T+(H-T-B)*(1-(v-lo)/(hi-lo))]; });
     var d="M"+P[0][0].toFixed(1)+","+P[0][1].toFixed(1), len=0;
@@ -621,7 +770,7 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
     var last=P[P.length-1], lv=fmt(pts[pts.length-1])+" кг", bw=lv.length*7.4+18, bx=Math.min(Wd-bw-2,Math.max(2,last[0]-bw/2));
     var dots=P.slice(0,-1).map(function(q,i){ return '<circle class="dt" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3.2" style="--d:'+(1.05+i*0.07).toFixed(2)+'s"/>'; }).join("");
     var grid=[0,1,2].map(function(k){ var y=(T+(H-T-B)*k/2).toFixed(1); return '<line class="gl" x1="0" x2="'+Wd+'" y1="'+y+'" y2="'+y+'"/>'; }).join("");
-    return '<svg class="sv-ch" viewBox="0 0 '+Wd+' '+H+'" role="img" aria-label="График рабочего веса"><defs><linearGradient id="svA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF9500" stop-opacity=".32"/><stop offset="1" stop-color="#FF9500" stop-opacity="0"/></linearGradient>'+
+    return '<svg class="sv-ch" viewBox="0 0 '+Wd+' '+H+'" role="img" aria-label="Вес по подходам"><defs><linearGradient id="svA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF9500" stop-opacity=".32"/><stop offset="1" stop-color="#FF9500" stop-opacity="0"/></linearGradient>'+
       '<linearGradient id="svL" x1="0" x2="1"><stop offset="0" stop-color="#FF9500" stop-opacity=".55"/><stop offset="1" stop-color="#FFB23C"/></linearGradient></defs>'+grid+
       '<g class="grow"><path class="ar" d="'+d+' L'+last[0].toFixed(1)+','+H+' L'+P[0][0].toFixed(1)+','+H+' Z" fill="url(#svA)"/><path class="ln" d="'+d+'" fill="none" stroke="url(#svL)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="--len:'+(Math.ceil(len)+8)+'"/>'+dots+'</g>'+
       '<g class="now" style="--x:'+last[0].toFixed(1)+'px;--y:'+last[1].toFixed(1)+'px"><circle class="halo" cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="11"/><circle class="core" cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="5.5"/>'+
@@ -630,32 +779,40 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
   var CTA = document.querySelector(".hero .ctas").innerHTML;
   fin.onclick = function(){
     var d = sets.filter(valid); if(!d.length) return;
-    var maxW = Math.max.apply(null, d.map(function(s){return num(s.w);})), rec = maxW > BEST;
     var vol = Math.round(d.reduce(function(a,s){return a+num(s.w)*num(s.r);},0));
-    clearInterval(restTimer); restSlot.innerHTML = "";
-    var pts = HIST.concat([maxW]), dv = maxW - BEST;
-    var note = dv > 0 ? '<div class="sv-note up"><i>'+ARROW+'</i><span>+'+fmt(dv)+' кг к прошлой тренировке</span></div>'
-      : dv === 0 ? '<div class="sv-note"><span>Как в прошлый раз — держишь уровень</span></div>' : '<div class="sv-note"><span>Чуть ниже прошлого раза — это нормально</span></div>';
-    var nSets = d.length+" "+(d.length===1?"подход":d.length<5?"подхода":"подходов");
+    stopRest();
+    var weights = d.map(s => num(s.w));
+    var note = '<div class="sv-note">Максимальный вес: '+fmt(Math.max(...weights))+' кг</div>';
+    var nSets = d.length+" "+pl(d.length,"подход","подхода","подходов");
+    var detail = weights.length > 1 ? growChart(weights) + note :
+      '<strong>'+fmt(weights[0])+' кг × '+num(d[0].r)+' '+pl(num(d[0].r),"повторение","повторения","повторений")+'</strong>';
     $("sv").innerHTML =
-      '<div class="sv-top"><div class="sv-badge'+(rec?" is-rec":"")+'"><svg class="rg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20"/></svg><i>'+(rec?ARROW.replace('viewBox="0 0 12 12"','viewBox="0 0 12 12" style="width:16px;height:16px"'):CHECK)+'</i></div>'+
-        '<div class="sv-tt"><h3>'+(rec?"Новый рекорд":"Сохранено")+'</h3><div class="exn">Жим штанги лежа · '+nSets+' · '+vol.toLocaleString("ru-RU")+' кг</div></div></div>'+
-      (rec ? '<div class="sv-rec sv-in" style="--sd:.25s">'+fmt(BEST)+' кг → <b>'+fmt(maxW)+' кг</b></div>' : '')+
+      '<div class="sv-top"><div class="sv-badge"><svg class="rg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20"/></svg><i>'+CHECK+'</i></div>'+
+        '<div class="sv-tt"><h3>Готово!</h3><div class="exn">Жим штанги лёжа · '+nSets+' · '+vol.toLocaleString("ru-RU")+' кг</div></div></div>'+
       '<div class="sv-card soft r20 sv-in" style="--sd:.15s"><div class="sv-h"><span>Что поработало</span></div>'+bodyMap()+'</div>'+
-      '<div class="sv-card soft r20 sv-in" style="--sd:.55s"><div class="sv-h"><span>Прогресс</span><small>Рабочий вес</small></div>'+growChart(pts)+note+'</div>'+
-      '<div class="sv-cta sv-in" style="--sd:1.1s">'+CTA.replace(/Скачать в App Store/,"App Store").replace(/Открыть на Android/,"Android")+'</div>'+
-      '<button class="again sv-in" style="--sd:1.2s" type="button" id="again">Ещё раз</button>';
-    var demo = $("demo"), sv = $("sv");
-    demo.style.minHeight = "";
+      '<div class="sv-card soft r20 sv-in" style="--sd:.4s"><div class="sv-h"><span>Вес по подходам</span></div>'+detail+'</div>'+
+      '<div class="sv-cta sv-in" style="--sd:.8s">'+CTA.replace(/Скачать (бесплатно )?в App Store/,"App Store").replace(/Скачать на Android/,"Android")+'</div>'+
+      '<button class="again sv-in" style="--sd:1s" type="button" id="again">Ещё раз</button>';
     $("win").classList.add("on");
-    demo.style.minHeight = Math.max(600, sv.offsetHeight + 40) + "px";
-    var top = demo.getBoundingClientRect().top;
-    if(top < 60 || top > window.innerHeight * 0.5) window.scrollBy({ top: top - 70, behavior: reduceM ? "auto" : "smooth" });
-    buzz(14); if(dv > 0) setTimeout(function(){ buzz(10); }, 1800);
+    $("demo").classList.add("showing-result");
+    $("demo").scrollIntoView({block:"start",behavior:reduceM?"auto":"smooth"});
+    buzz(14);
   };
-  $("win").addEventListener("click", function(e){ if(!e.target.closest("#again")) return;
-    $("win").classList.remove("on"); $("demo").style.minHeight = ""; sets = [{w:"60",r:"8",fired:true},{w:"",r:""}]; render(); buzz(8); });
-  sets = [{w:"60",r:"8",fired:true},{w:"",r:""}]; render();
+  function reset(){
+    $("win").classList.remove("on");
+    $("demo").classList.remove("showing-result");
+    $("sv").replaceChildren();
+    stopRest();
+    sets = [{w:"60",r:"8"}];
+    render();
+  }
+  $("win").addEventListener("click", function(e){
+    if(!e.target.closest("#again")) return;
+    reset();
+    $("demo").scrollIntoView({block:"start",behavior:reduceM?"auto":"smooth"});
+    buzz(8);
+  });
+  reset();
 
   // Появление блоков при прокрутке
   var els = document.querySelectorAll(".reveal");

@@ -1,0 +1,14 @@
+/* Сохраняем одну таблицу для обоих размеров экрана. */
+@media(max-width:660px){
+  table,tbody{display:block}
+  thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  tbody{display:grid;gap:12px}
+  tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:16px;background:var(--card);border:1px solid var(--stroke);border-radius:16px}
+  td{border:0;padding:0;line-height:1.45;overflow-wrap:anywhere}
+  td:first-child{font-size:17px}
+  td:nth-child(2){grid-column:1/-1;grid-row:3;padding-top:6px}
+  td:nth-child(3){grid-column:1/-1;grid-row:2;font-size:14px;color:var(--muted)}
+  td:last-child{grid-column:2;grid-row:1;font-size:17px;white-space:nowrap}
+  td:last-child b{color:#ffac36}
+  footer,main{overflow-wrap:anywhere}
+}
