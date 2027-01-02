@@ -24,7 +24,7 @@
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="910">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Shape Tracker", "url": "https://shape-tracker.ru/", "inLanguage": "ru"}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Shape Tracker", "applicationCategory": "HealthApplication", "operatingSystem": "iOS 17+, Android 7+", "description": "Дневник тренировок: запись подходов за секунды, персональный план для зала, карта нагрузки мышц, кубки за прогресс и AI-тренер.", "url": "https://shape-tracker.ru/", "image": "https://shape-tracker.ru/hero.jpg", "inLanguage": "ru", "downloadUrl": ["https://apps.apple.com/app/id6761523212", "https://shape-tracker.ru/android.html"], "offers": [{"@type": "Offer", "name": "Бесплатная версия", "price": "0", "priceCurrency": "RUB"}, {"@type": "Offer", "name": "Pro на 30 дней", "price": "189", "priceCurrency": "RUB"}, {"@type": "Offer", "name": "Pro на 90 дней", "price": "449", "priceCurrency": "RUB"}, {"@type": "Offer", "name": "Pro на 365 дней", "price": "1390", "priceCurrency": "RUB"}, {"@type": "Offer", "name": "Max на 30 дней", "price": "289", "priceCurrency": "RUB"}], "author": {"@type": "Person", "name": "Галиев Алексей Юрьевич"}}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Shape Tracker", "url": "https://shape-tracker.ru/", "inLanguage": "ru"}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Shape Tracker", "applicationCategory": "HealthApplication", "operatingSystem": "iOS 17+, Android 7+", "description": "Дневник тренировок: запись подходов за секунды, персональный план для зала, карта нагрузки мышц, кубки за прогресс и AI-тренер.", "url": "https://shape-tracker.ru/", "image": "https://shape-tracker.ru/hero.jpg", "inLanguage": "ru", "downloadUrl": ["https://apps.apple.com/app/id6761523212", "https://shape-tracker.ru/android.html"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}]</script>
 <style>
 :root{
   --bg:#141416; --card:#1E1E20; --text:#EDEDEF; --muted:#8E8E93; --dim:#6C6C72;
@@ -246,30 +246,7 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
 /* финал и подвал */
 .final{margin:80px 0 0;padding-top:36px;border-top:1px solid var(--stroke)}
 .final h2{margin:0;font:700 clamp(26px,6vw,34px)/1.1 var(--round);letter-spacing:-.02em}
-/* тарифы */
-.prices{display:grid;gap:12px;margin-top:26px}
-@media (min-width:580px){.prices{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
-@media (min-width:1040px){.prices{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.price{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--stroke)}
-.price.free{border-color:rgba(50,210,130,.55);background:linear-gradient(155deg,rgba(50,210,130,.13),transparent 80%),var(--card)}
-.price.free .cost{color:#54df99}
-.price.hot{border-color:rgba(255,149,0,.55);box-shadow:0 0 0 1px rgba(255,149,0,.25),0 18px 40px rgba(255,149,0,.08)}
-.price .tag{position:absolute;top:-11px;left:18px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;background:var(--accent);color:#000}
-.price h3{margin:0;font:700 20px var(--round)}
-.price .cost{font:800 34px/1 var(--round);letter-spacing:-.02em}
-.price .cost small{font:600 15px -apple-system,system-ui,sans-serif;color:var(--muted);letter-spacing:0}
-.price ul{margin:0;padding-left:1.1em;font-size:15px;line-height:1.5;color:var(--muted)}
-.price li+li{margin-top:4px}
-.pay-notes{margin-top:18px;display:grid;gap:6px;font-size:14px;line-height:1.5;color:var(--muted);max-width:52em}
-.pay-notes a{color:var(--text)}
-.pay-methods{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.pay-methods span{padding:5px 10px;border-radius:8px;border:1px solid var(--stroke);font-size:13px;font-weight:700;color:var(--text)}
-.site-info{margin-top:32px;padding-top:16px;border-top:1px solid var(--stroke);font-size:13px;line-height:1.55;color:var(--muted)}
-.site-info h3{margin:0 0 6px;font-size:13px;color:var(--text)}
-.site-info p{margin:4px 0}
-.site-info a{color:inherit;text-underline-offset:.18em;overflow-wrap:anywhere}
-.site-info a:hover{color:var(--text)}
-.footer{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:var(--dim)}
+.footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--stroke);display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:var(--dim)}
 .footer a{color:var(--muted);text-decoration:none}
 .footer a:hover{color:var(--text)}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
@@ -430,58 +407,10 @@ h1{margin:0;font:700 clamp(34px,8.6vw,58px)/1.04 var(--round);letter-spacing:-.0
     <p class="req">Нужен iPhone с iOS 17 или новее. Android-приложение — Android 7 и новее. Есть и <a href="https://t.me/ShapeTrackerappBot" target="_blank" rel="noopener">версия в Telegram</a>.</p>
   </section>
 
-  <section class="sec" id="pricing" aria-labelledby="pricing-title">
-    <h2 id="pricing-title">Тарифы</h2>
-    <p class="lead">Тарифы для Android и Telegram. На iPhone приложение бесплатное.</p>
-    <div class="prices">
-      <article class="price free">
-        <h3>Бесплатно</h3>
-        <div class="cost">0&nbsp;₽ <small>без подписки</small></div>
-        <ul>
-          <li>Запись подходов, весов и повторений</li>
-          <li>Таймер отдыха</li>
-          <li>История тренировок</li>
-          <li>Графики прогресса и личные рекорды</li>
-          <li>Кубки за тренировки</li>
-        </ul>
-      </article>
-      <article class="price">
-        <h3>Pro · месяц</h3>
-        <div class="cost">189&nbsp;₽ <small>/ 30 дней</small></div>
-        <ul><li>Персональный план тренировок с подходами, повторами и весами</li><li>Все тренировки плана и рост нагрузки на 4 недели</li><li>Карта нагрузки мышц</li><li>Готовые программы</li></ul>
-      </article>
-      <article class="price">
-        <h3>Pro · год</h3>
-        <div class="cost">1&nbsp;390&nbsp;₽ <small>/ 365 дней</small></div>
-        <ul><li>Всё, что в Pro · месяц</li><li>Выгоднее помесячной оплаты на 39%</li></ul>
-      </article>
-      <article class="price hot">
-        <span class="tag">AI-тренер</span>
-        <h3>Max · месяц</h3>
-        <div class="cost">289&nbsp;₽ <small>/ 30 дней</small></div>
-        <ul><li>Всё из Pro</li><li>AI-тренер: ответы о тренировках, технике и питании с учётом твоего плана и весов</li><li>До 60 сообщений в сутки</li></ul>
-      </article>
-    </div>
-    <div class="pay-notes">
-      <p>Pro на 90 дней — 449&nbsp;₽. Автопродления нет.</p>
-      <p>Подписка оформляется в приложении. Выбери тариф в <a href="android.html">версии для Android</a> или <a href="https://t.me/ShapeTrackerappBot" target="_blank" rel="noopener">в Telegram</a>.</p>
-      <p>В Android оплата проходит через Platega. В Telegram способ оплаты указан перед покупкой. Доступ откроется автоматически после подтверждения платежа.</p>
-      <p>Подробнее: <a href="payment.html">оплата, получение доступа и возврат</a> · <a href="oferta.html">публичная оферта</a></p>
-    </div>
-  </section>
-
-  <section class="site-info" id="contacts" aria-labelledby="contacts-title">
-    <h3 id="contacts-title">Контакты и реквизиты</h3>
-    <p>Исполнитель: самозанятый Галиев Алексей Юрьевич, ИНН 345947188258, плательщик налога на профессиональный доход.</p>
-    <p>Телефон: <a href="tel:+79599636191">+7 959 963-61-91</a> · E-mail: <a href="mailto:alexeygalievv@gmail.com">alexeygalievv@gmail.com</a></p>
-  </section>
-
   <footer class="footer">
-    <a href="#pricing">Тарифы</a>
-    <a href="payment.html">Оплата и возврат</a>
-    <a href="oferta.html">Публичная оферта</a>
+    <a href="terms.html">Условия использования и возврат</a>
     <a href="privacy.html">Политика конфиденциальности</a>
-    <a href="terms.html">Условия использования сайта</a>
+    <a href="https://t.me/ShapeTrackerappBot" target="_blank" rel="noopener">Поддержка</a>
     <span>© 2026 Shape Tracker</span>
   </footer>
 </main>
